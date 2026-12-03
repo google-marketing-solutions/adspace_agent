@@ -286,6 +286,7 @@ impl GenAiClient {
                             mime_type: "video/mp4".to_string(),
                             file_uri: format!("https://www.youtube.com/watch?v={youtube_video_id}"),
                         },
+                        video_metadata: None,
                     },
                     GeminiPart::Text {
                         text: prompt.to_string(),
@@ -339,7 +340,7 @@ impl GenAiClient {
                 .filter_map(|candidate| candidate.content.parts.as_ref())
                 .flatten()
                 .find_map(|part| match part {
-                    GeminiPart::InlineData { inline_data } => Some(GeneratedMedia {
+                    GeminiPart::InlineData { inline_data, .. } => Some(GeneratedMedia {
                         mime_type: inline_data.mime_type.clone(),
                         data: BASE64.decode(&inline_data.data).ok()?,
                     }),

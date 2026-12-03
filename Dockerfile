@@ -13,7 +13,7 @@
 # limitations under the License.
 
 # ---- chef & planner stages -------------------------------------------------
-FROM lukemathwalker/cargo-chef:latest-rust-1.99-trixie AS chef
+FROM lukemathwalker/cargo-chef:latest-rust-1.100-trixie AS chef
 RUN apt-get update && apt-get install -y --no-install-recommends \
     cmake \
     libdbus-1-dev \

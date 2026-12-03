@@ -583,7 +583,7 @@ pub enum ThinkingMode {
     AutoFast,
     /// Defer entirely to the model's server-side default (`thinking_config: None`).
     ModelDefault,
-    /// Explicit Gemini 3/4 level (`minimal`, `low`, `medium`, `high`).
+    /// Explicit Gemini 3/4 level (`minimal`, `low`, `medium`, `high`, `xhigh`).
     Level(adk_gemini::ThinkingLevel),
     /// Explicit Gemini 2.5 token budget (`0` = off, `-1` = dynamic, `>0` = cap).
     Budget(i32),
@@ -656,6 +656,9 @@ impl ThinkingSettings {
             Some("low") => ThinkingMode::Level(adk_gemini::ThinkingLevel::Low),
             Some("medium") | Some("med") => ThinkingMode::Level(adk_gemini::ThinkingLevel::Medium),
             Some("high") => ThinkingMode::Level(adk_gemini::ThinkingLevel::High),
+            Some("xhigh") | Some("x-high") | Some("extra-high") => {
+                ThinkingMode::Level(adk_gemini::ThinkingLevel::XHigh)
+            }
             Some("0") | Some("off") | Some("none") | Some("false") => ThinkingMode::Budget(0),
             Some(other) => {
                 tracing::warn!("Ignoring invalid THINKING_LEVEL={other:?}; using fast default");
@@ -689,8 +692,11 @@ impl ThinkingSettings {
         let is_gemini_3_or_newer = m.contains("gemini-3")
             || m.contains("gemini-4")
             || m.contains("neon")
+            || m.contains("hydrogen")
+            || m.contains("carbon")
             || m.contains("argon");
         let is_gemini_25 = m.contains("gemini-2.5");
+        let supports_xhigh = m.contains("neon") || m.contains("hydrogen");
 
         let mut cfg = match self.mode {
             ThinkingMode::ModelDefault => None,
@@ -710,13 +716,18 @@ impl ThinkingSettings {
                         ThinkingLevel::Low => 512,
                         ThinkingLevel::Medium => 2048,
                         ThinkingLevel::High => 8192,
+                        ThinkingLevel::XHigh => 24576,
+                        _ => 8192,
                     };
                     Some(ThinkingConfig::new().with_thinking_budget(budget))
                 } else {
                     // Gemini 3.1 Pro rejects Minimal; use Low on non-Flash models,
-                    // as the budget branch below does.
+                    // as the budget branch below does. XHigh is supported on
+                    // Gemini 4 Neon and Hydrogen only; downgrade to High elsewhere.
                     let level = if level == ThinkingLevel::Minimal && !m.contains("flash") {
                         ThinkingLevel::Low
+                    } else if level == ThinkingLevel::XHigh && !supports_xhigh {
+                        ThinkingLevel::High
                     } else {
                         level
                     };
@@ -738,8 +749,14 @@ impl ThinkingSettings {
                         Some(ThinkingLevel::Low)
                     } else if budget <= 4096 {
                         Some(ThinkingLevel::Medium)
-                    } else {
+                    } else if budget <= 16384 {
                         Some(ThinkingLevel::High)
+                    } else {
+                        Some(if supports_xhigh {
+                            ThinkingLevel::XHigh
+                        } else {
+                            ThinkingLevel::High
+                        })
                     };
                     level.map(|lvl| ThinkingConfig::new().with_thinking_level(lvl))
                 } else {
@@ -1363,6 +1380,80 @@ mod tests {
         assert_eq!(argon.thinking_level, Some(adk_gemini::ThinkingLevel::High));
         assert_eq!(argon.include_thoughts, Some(true));
         argon.validate().unwrap();
+    }
+
+    #[test]
+    fn xhigh_thinking_level_parsing_and_model_mapping() {
+        for raw in ["xhigh", " XHIGH ", "x-high", "extra-high"] {
+            assert_eq!(
+                ThinkingSettings::parse(Some(raw), None, None).mode,
+                ThinkingMode::Level(adk_gemini::ThinkingLevel::XHigh),
+                "{raw:?}"
+            );
+        }
+
+        let xhigh_cfg = ThinkingSettings::parse(Some("xhigh"), None, None);
+
+        for model in ["gemini-4-neon", "gemini-4-hydrogen"] {
+            let cfg = xhigh_cfg.thinking_config_for_model(model).unwrap();
+            assert_eq!(
+                cfg.thinking_level,
+                Some(adk_gemini::ThinkingLevel::XHigh),
+                "{model}"
+            );
+            assert_eq!(cfg.thinking_budget, None);
+            cfg.validate().unwrap();
+        }
+
+        for model in [
+            "gemini-4-argon",
+            "gemini-4-carbon",
+            "gemini-3.1-pro",
+            "gemini-3.8-flash",
+        ] {
+            let cfg = xhigh_cfg.thinking_config_for_model(model).unwrap();
+            assert_eq!(
+                cfg.thinking_level,
+                Some(adk_gemini::ThinkingLevel::High),
+                "{model}"
+            );
+            assert_eq!(cfg.thinking_budget, None);
+            cfg.validate().unwrap();
+        }
+
+        for model in ["gemini-2.5-flash", "gemini-2.5-pro"] {
+            let cfg = xhigh_cfg.thinking_config_for_model(model).unwrap();
+            assert_eq!(cfg.thinking_budget, Some(24576), "{model}");
+            assert_eq!(cfg.thinking_level, None, "{model}");
+            cfg.validate().unwrap();
+        }
+
+        let budget_24k = ThinkingSettings::parse(None, Some("24576"), None);
+        for model in ["gemini-4-neon", "gemini-4-hydrogen"] {
+            let cfg = budget_24k.thinking_config_for_model(model).unwrap();
+            assert_eq!(
+                cfg.thinking_level,
+                Some(adk_gemini::ThinkingLevel::XHigh),
+                "{model}"
+            );
+            cfg.validate().unwrap();
+        }
+        assert_eq!(
+            budget_24k
+                .thinking_config_for_model("gemini-4-argon")
+                .unwrap()
+                .thinking_level,
+            Some(adk_gemini::ThinkingLevel::High)
+        );
+
+        let budget_8k = ThinkingSettings::parse(None, Some("8192"), None);
+        assert_eq!(
+            budget_8k
+                .thinking_config_for_model("gemini-4-neon")
+                .unwrap()
+                .thinking_level,
+            Some(adk_gemini::ThinkingLevel::High)
+        );
     }
 
     #[test]

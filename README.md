@@ -16,7 +16,7 @@ Gemini code execution available as built-ins. Every Google API call is made
 
 This is the Rust port of
 [google-marketing-solutions/adspace_agent](https://github.com/google-marketing-solutions/adspace_agent),
-built on [adk-rust](https://github.com/zavora-ai/adk-rust) 3.0 (edge, including `adk-surface` `web` + `genui`)
+built on [adk-rust](https://github.com/zavora-ai/adk-rust) 3.0 (including `adk-surface` `web` + `genui`)
 and [adk-ui](https://github.com/zavora-ai/adk-ui) 3.0.
 
 - [How it works](#how-it-works)

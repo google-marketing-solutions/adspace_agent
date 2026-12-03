@@ -606,7 +606,7 @@ else:
       auth_payload="$(python3 -c '
 import json, sys, urllib.parse
 
-auth_name, client_id, client_secret, scopes = sys.argv[1:5]
+auth_name, display_name, client_id, client_secret, scopes = sys.argv[1:6]
 redirect_uri = "https://vertexaisearch.cloud.google.com/static/oauth/oauth.html"
 params = (
     "client_id=" + urllib.parse.quote(client_id, safe="")
@@ -620,6 +620,7 @@ params = (
 auth_uri = "https://accounts.google.com/o/oauth2/v2/auth?" + params
 print(json.dumps({
     "name": auth_name,
+    "displayName": display_name,
     "serverSideOauth2": {
         "clientId": client_id,
         "clientSecret": client_secret,
@@ -627,21 +628,21 @@ print(json.dumps({
         "tokenUri": "https://oauth2.googleapis.com/token",
     },
 }))
-' "$auth_resource_name" "$oauth_client_id" "$oauth_client_secret" "$OAUTH_SCOPES")"
+' "$auth_resource_name" "$AGENT_DISPLAY_NAME" "$oauth_client_id" "$oauth_client_secret" "$OAUTH_SCOPES")"
 
       token="$(gcp_access_token)"
       if curl -fsS \
         -H "Authorization: Bearer ${token}" \
         -H "X-Goog-User-Project: ${PROJECT_ID}" \
         "${discovery_base}/${auth_resource_name}" >/dev/null 2>&1; then
-        curl -sS -X PATCH \
+        curl -fsS -X PATCH \
           -H "Authorization: Bearer ${token}" \
           -H "Content-Type: application/json" \
           -H "X-Goog-User-Project: ${PROJECT_ID}" \
-          "${discovery_base}/${auth_resource_name}" \
+          "${discovery_base}/${auth_resource_name}?updateMask=serverSideOauth2,displayName" \
           -d "$auth_payload" >/dev/null
       else
-        curl -sS -X POST \
+        curl -fsS -X POST \
           -H "Authorization: Bearer ${token}" \
           -H "Content-Type: application/json" \
           -H "X-Goog-User-Project: ${PROJECT_ID}" \

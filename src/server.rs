@@ -2431,12 +2431,140 @@ struct StreamRunWithEventsContext {
     artifacts: Arc<dyn ArtifactService>,
 }
 
+/// Tracks `partial: true` content deltas already emitted for each `event.id`
+/// so the terminal `partial: false` event strips the already-streamed prefix
+/// instead of repeating the full accumulated reply.
+#[derive(Default)]
+struct StreamedEventDedup {
+    by_event_id: HashMap<String, StreamedEventParts>,
+}
+
+#[derive(Default)]
+struct StreamedEventParts {
+    text: String,
+    thought: String,
+    other_parts: Vec<serde_json::Value>,
+}
+
+impl StreamedEventDedup {
+    /// Applies per-`event.id` streaming deduplication to an event already
+    /// converted via [`event_to_python_adk_json`]. Returns `false` for empty
+    /// no-op `partial: true` placeholders (such as `adk-model`'s
+    /// `synthetic_partial`) so callers skip emitting them.
+    fn process_event(&mut self, event: &mut serde_json::Value) -> bool {
+        let is_partial = event.get("partial").and_then(serde_json::Value::as_bool) == Some(true);
+        let event_id = event
+            .get("id")
+            .and_then(serde_json::Value::as_str)
+            .unwrap_or("");
+        if is_partial {
+            return self.record_partial(event, event_id);
+        }
+        if !event_id.is_empty()
+            && let Some(streamed) = self.by_event_id.remove(event_id)
+        {
+            Self::dedup_terminal(event, streamed);
+        }
+        true
+    }
+
+    fn record_partial(&mut self, event: &serde_json::Value, event_id: &str) -> bool {
+        let parts = event
+            .get("content")
+            .and_then(|c| c.get("parts"))
+            .and_then(serde_json::Value::as_array);
+        let has_parts = parts.is_some_and(|p| !p.is_empty());
+        let has_error = event.get("error_code").is_some_and(|v| !v.is_null());
+        if !has_parts && !has_error {
+            return false;
+        }
+        if !event_id.is_empty()
+            && let Some(parts) = parts
+        {
+            let entry = self.by_event_id.entry(event_id.to_string()).or_default();
+            for part in parts {
+                if let Some(s) = part.get("text").and_then(serde_json::Value::as_str) {
+                    if part.get("thought").and_then(serde_json::Value::as_bool) == Some(true) {
+                        entry.thought.push_str(s);
+                    } else {
+                        entry.text.push_str(s);
+                    }
+                } else {
+                    entry.other_parts.push(part.clone());
+                }
+            }
+        }
+        true
+    }
+
+    fn dedup_terminal(event: &mut serde_json::Value, mut streamed: StreamedEventParts) {
+        let Some(parts) = event
+            .get_mut("content")
+            .and_then(|c| c.get_mut("parts"))
+            .and_then(serde_json::Value::as_array_mut)
+        else {
+            return;
+        };
+        let mut rem_text = streamed.text.as_str();
+        let mut rem_thought = streamed.thought.as_str();
+        let taken = std::mem::take(parts);
+        let mut deduped = Vec::with_capacity(taken.len());
+        for mut part in taken {
+            if let Some(s) = part
+                .get("text")
+                .and_then(serde_json::Value::as_str)
+                .map(str::to_string)
+            {
+                let is_thought =
+                    part.get("thought").and_then(serde_json::Value::as_bool) == Some(true);
+                let rem = if is_thought {
+                    &mut rem_thought
+                } else {
+                    &mut rem_text
+                };
+                if rem.is_empty() {
+                    deduped.push(part);
+                } else if let Some(suffix) = s.strip_prefix(*rem) {
+                    *rem = "";
+                    if !suffix.is_empty() {
+                        if let Some(obj) = part.as_object_mut() {
+                            obj.insert(
+                                "text".to_string(),
+                                serde_json::Value::String(suffix.to_string()),
+                            );
+                        }
+                        deduped.push(part);
+                    }
+                } else if let Some(rest) = rem.strip_prefix(s.as_str()) {
+                    *rem = rest;
+                } else {
+                    // Fallback when normalization slightly altered already-streamed text:
+                    // drop rather than repeating the full accumulated reply.
+                    *rem = "";
+                }
+            } else if let Some(pos) = streamed.other_parts.iter().position(|p| p == &part) {
+                streamed.other_parts.remove(pos);
+            } else {
+                deduped.push(part);
+            }
+        }
+        if deduped.is_empty() {
+            if let Some(obj) = event.as_object_mut() {
+                obj.remove("content");
+            }
+        } else {
+            *parts = deduped;
+        }
+    }
+}
+
 /// Formats one NDJSON line emitted by `adk_server::agent_engine::dispatch_stream`
 /// into either a `_StreamingRunResponse` line (for `streaming_agent_run_with_events`)
 /// or a Python-ADK `Event` line (for `stream_query` / `async_stream_query`).
 async fn format_agent_engine_ndjson_line(
     line: &[u8],
     run_ctx: Option<&StreamRunWithEventsContext>,
+    dedup: &mut StreamedEventDedup,
 ) -> Vec<u8> {
     let trimmed = line
         .strip_suffix(b"\n")
@@ -2454,6 +2582,27 @@ async fn format_agent_engine_ndjson_line(
     let is_event = json_val.as_object().is_some_and(|m| {
         m.contains_key("author") || m.contains_key("invocation_id") || m.contains_key("actions")
     });
+    let artifact_delta: Vec<(String, i64)> = if is_event && run_ctx.is_some() {
+        json_val
+            .get("actions")
+            .and_then(|a| a.get("artifact_delta").or_else(|| a.get("artifactDelta")))
+            .and_then(serde_json::Value::as_object)
+            .map(|m| {
+                m.iter()
+                    .filter_map(|(k, v)| v.as_i64().map(|ver| (k.clone(), ver)))
+                    .collect()
+            })
+            .unwrap_or_default()
+    } else {
+        Vec::new()
+    };
+
+    if is_event {
+        event_to_python_adk_json(&mut json_val);
+        if !dedup.process_event(&mut json_val) {
+            return Vec::new();
+        }
+    }
 
     if let Some(ctx) = run_ctx {
         if !is_event {
@@ -2498,19 +2647,6 @@ async fn format_agent_engine_ndjson_line(
             }
             return scrub_ndjson_line(line);
         }
-
-        let artifact_delta: Vec<(String, i64)> = json_val
-            .get("actions")
-            .and_then(|a| a.get("artifact_delta").or_else(|| a.get("artifactDelta")))
-            .and_then(serde_json::Value::as_object)
-            .map(|m| {
-                m.iter()
-                    .filter_map(|(k, v)| v.as_i64().map(|ver| (k.clone(), ver)))
-                    .collect()
-            })
-            .unwrap_or_default();
-
-        event_to_python_adk_json(&mut json_val);
 
         let mut artifacts_out = Vec::new();
         for (file_name, version) in artifact_delta {
@@ -2558,9 +2694,6 @@ async fn format_agent_engine_ndjson_line(
         return scrub_ndjson_line(line);
     }
 
-    if is_event {
-        event_to_python_adk_json(&mut json_val);
-    }
     if let Ok(mut out) = serde_json::to_vec(&json_val) {
         out.push(b'\n');
         return out;
@@ -2579,19 +2712,26 @@ fn transform_agent_engine_stream_response(
     parts.headers.remove(header::CONTENT_LENGTH);
     let upstream = body.into_data_stream();
     let stream = futures::stream::unfold(
-        (upstream, Vec::<u8>::new(), run_ctx, false),
-        |(mut upstream, mut buf, run_ctx, done)| async move {
+        (
+            upstream,
+            Vec::<u8>::new(),
+            run_ctx,
+            StreamedEventDedup::default(),
+            false,
+        ),
+        |(mut upstream, mut buf, run_ctx, mut dedup, done)| async move {
             if done {
                 return None;
             }
             loop {
                 if let Some(at) = memchr::memchr(b'\n', &buf) {
                     let line: Vec<u8> = buf.drain(..=at).collect();
-                    let formatted = format_agent_engine_ndjson_line(&line, run_ctx.as_ref()).await;
+                    let formatted =
+                        format_agent_engine_ndjson_line(&line, run_ctx.as_ref(), &mut dedup).await;
                     if !formatted.is_empty() {
                         return Some((
                             Ok::<_, axum::Error>(Bytes::from(formatted)),
-                            (upstream, buf, run_ctx, false),
+                            (upstream, buf, run_ctx, dedup, false),
                         ));
                     }
                     continue;
@@ -2602,7 +2742,7 @@ fn transform_agent_engine_stream_response(
                         Err(axum::Error::new(
                             "NDJSON event line too large to process; stream aborted",
                         )),
-                        (upstream, buf, run_ctx, true),
+                        (upstream, buf, run_ctx, dedup, true),
                     ));
                 }
                 match upstream.next().await {
@@ -2610,14 +2750,15 @@ fn transform_agent_engine_stream_response(
                         buf.extend_from_slice(&chunk);
                     }
                     Some(Err(e)) => {
-                        return Some((Err(e), (upstream, buf, run_ctx, true)));
+                        return Some((Err(e), (upstream, buf, run_ctx, dedup, true)));
                     }
                     None => {
                         let tail = if buf.is_empty() {
                             Vec::new()
                         } else {
                             let rem = std::mem::take(&mut buf);
-                            format_agent_engine_ndjson_line(&rem, run_ctx.as_ref()).await
+                            format_agent_engine_ndjson_line(&rem, run_ctx.as_ref(), &mut dedup)
+                                .await
                         };
                         if let Some(ref ctx) = run_ctx
                             && ctx.ephemeral_session
@@ -2634,7 +2775,10 @@ fn transform_agent_engine_stream_response(
                         if tail.is_empty() {
                             return None;
                         }
-                        return Some((Ok(Bytes::from(tail)), (upstream, buf, run_ctx, true)));
+                        return Some((
+                            Ok(Bytes::from(tail)),
+                            (upstream, buf, run_ctx, dedup, true),
+                        ));
                     }
                 }
             }
@@ -4596,5 +4740,501 @@ mod tests {
                 "payload": { "customerId": "1234567890" }
             })
         );
+    }
+
+    #[tokio::test]
+    async fn agent_engine_stream_deduplicates_live_partial_chunks_across_contracts() {
+        use adk_rust::artifact::InMemoryArtifactService;
+        use adk_rust::session::InMemorySessionService;
+        use std::sync::Mutex;
+        use tower::ServiceExt as _;
+
+        type EventScript = Arc<Mutex<Vec<adk_rust::Event>>>;
+
+        struct ScriptedAgent {
+            events: EventScript,
+        }
+
+        #[async_trait]
+        impl adk_rust::Agent for ScriptedAgent {
+            fn name(&self) -> &str {
+                APP_NAME
+            }
+            fn description(&self) -> &str {
+                "scripted streaming mock"
+            }
+            fn sub_agents(&self) -> &[Arc<dyn adk_rust::Agent>] {
+                &[]
+            }
+            async fn run(
+                &self,
+                ctx: Arc<dyn adk_rust::InvocationContext>,
+            ) -> adk_rust::Result<adk_rust::EventStream> {
+                let inv = ctx.invocation_id().to_string();
+                let batch: Vec<adk_rust::Result<adk_rust::Event>> = self
+                    .events
+                    .lock()
+                    .unwrap_or_else(|e| e.into_inner())
+                    .iter()
+                    .cloned()
+                    .map(|mut ev| {
+                        ev.invocation_id = inv.clone();
+                        Ok(ev)
+                    })
+                    .collect();
+                Ok(Box::pin(futures::stream::iter(batch)))
+            }
+        }
+
+        fn make_event(
+            id: &str,
+            partial: bool,
+            turn_complete: bool,
+            content: Option<adk_rust::Content>,
+        ) -> adk_rust::Event {
+            let mut ev = adk_rust::Event::with_id(id, "inv-placeholder");
+            ev.author = APP_NAME.to_string();
+            ev.llm_response.partial = partial;
+            ev.llm_response.turn_complete = turn_complete;
+            ev.llm_response.content = content;
+            if !partial && turn_complete {
+                ev.llm_response.finish_reason = Some(adk_rust::FinishReason::Stop);
+            }
+            ev
+        }
+
+        async fn post_stream_lines(
+            router: Router,
+            body: serde_json::Value,
+        ) -> Vec<serde_json::Value> {
+            let resp = router
+                .oneshot(
+                    Request::builder()
+                        .method(Method::POST)
+                        .uri("/api/stream_reasoning_engine")
+                        .body(Body::from(body.to_string()))
+                        .unwrap(),
+                )
+                .await
+                .unwrap();
+            assert_eq!(resp.status(), StatusCode::OK);
+            let raw = String::from_utf8(
+                to_bytes(resp.into_body(), usize::MAX)
+                    .await
+                    .unwrap()
+                    .to_vec(),
+            )
+            .unwrap();
+            raw.lines()
+                .map(|l| serde_json::from_str(l).unwrap())
+                .collect()
+        }
+
+        fn collect_texts_and_thoughts(events: &[&serde_json::Value]) -> (String, String) {
+            let mut text = String::new();
+            let mut thought = String::new();
+            for ev in events {
+                if let Some(parts) = ev["content"]["parts"].as_array() {
+                    for part in parts {
+                        if let Some(s) = part.get("text").and_then(serde_json::Value::as_str) {
+                            if part.get("thought").and_then(serde_json::Value::as_bool)
+                                == Some(true)
+                            {
+                                thought.push_str(s);
+                            } else {
+                                text.push_str(s);
+                            }
+                        }
+                    }
+                }
+            }
+            (text, thought)
+        }
+
+        let scripted_events: EventScript = Arc::new(Mutex::new(Vec::new()));
+        let sessions: Arc<dyn SessionService> = Arc::new(InMemorySessionService::new());
+        let artifacts: Arc<dyn ArtifactService> = Arc::new(InMemoryArtifactService::new());
+        let runner = Arc::new(
+            adk_rust::runner::Runner::builder()
+                .app_name(APP_NAME)
+                .agent(Arc::new(ScriptedAgent {
+                    events: scripted_events.clone(),
+                }))
+                .session_service(sessions.clone())
+                .artifact_service(artifacts.clone())
+                .build()
+                .unwrap(),
+        );
+        let state = adk_rust::server::AgentEngineState::new(runner)
+            .with_artifact_service(artifacts.clone());
+        let ae_router = adk_rust::server::agent_engine_router(state)
+            .layer(middleware::from_fn_with_state(
+                (sessions.clone(), artifacts.clone()),
+                normalize_agent_engine_request,
+            ))
+            .layer(middleware::from_fn_with_state(
+                (test_credentials(true), AdminAllowList::default()),
+                guard_adk_routes,
+            ));
+
+        // 1. Multi-chunk streaming with unstreamed tail suffix ("Hello ", "world", "!")
+        //    streams live deltas + trimmed terminal suffix on both Agent Engine methods.
+        *scripted_events.lock().unwrap() = vec![
+            make_event(
+                "m1",
+                true,
+                false,
+                Some(adk_rust::Content::new("model").with_text("Hello ")),
+            ),
+            make_event(
+                "m1",
+                true,
+                false,
+                Some(adk_rust::Content::new("model").with_text("world")),
+            ),
+            make_event(
+                "m1",
+                false,
+                true,
+                Some(adk_rust::Content::new("model").with_text("Hello world!")),
+            ),
+        ];
+
+        let ge_req_json = serde_json::to_string(&serde_json::json!({
+            "message": { "role": "user", "parts": [{ "text": "hi" }] },
+            "session_id": "ge-stream-tail",
+        }))
+        .unwrap();
+        let ge_lines = post_stream_lines(
+            ae_router.clone(),
+            serde_json::json!({
+                "class_method": "streaming_agent_run_with_events",
+                "input": { "request_json": ge_req_json }
+            }),
+        )
+        .await;
+        assert_eq!(ge_lines.len(), 3, "{ge_lines:?}");
+        let ge_events: Vec<&serde_json::Value> =
+            ge_lines.iter().map(|line| &line["events"][0]).collect();
+        assert_eq!(ge_events[0]["partial"], true);
+        assert_eq!(ge_events[0]["content"]["parts"][0]["text"], "Hello ");
+        assert_eq!(ge_events[1]["partial"], true);
+        assert_eq!(ge_events[1]["content"]["parts"][0]["text"], "world");
+        assert_eq!(ge_events[2]["partial"], false);
+        assert_eq!(ge_events[2]["turn_complete"], true);
+        assert_eq!(ge_events[2]["content"]["parts"][0]["text"], "!");
+        assert_eq!(collect_texts_and_thoughts(&ge_events).0, "Hello world!");
+
+        let asq_lines = post_stream_lines(
+            ae_router.clone(),
+            serde_json::json!({
+                "class_method": "async_stream_query",
+                "input": { "user_id": "ge-user", "message": "hi" }
+            }),
+        )
+        .await;
+        assert_eq!(asq_lines.len(), 3, "{asq_lines:?}");
+        let asq_events: Vec<&serde_json::Value> = asq_lines.iter().collect();
+        assert_eq!(asq_events[0]["partial"], true);
+        assert_eq!(asq_events[0]["content"]["parts"][0]["text"], "Hello ");
+        assert_eq!(asq_events[1]["partial"], true);
+        assert_eq!(asq_events[1]["content"]["parts"][0]["text"], "world");
+        assert_eq!(asq_events[2]["partial"], false);
+        assert_eq!(asq_events[2]["content"]["parts"][0]["text"], "!");
+        assert_eq!(asq_events[2]["turn_complete"], true);
+        assert_eq!(collect_texts_and_thoughts(&asq_events).0, "Hello world!");
+
+        // 2. Full-overlap case: terminal partial: false drops duplicate content while
+        //    keeping turn_complete, finish_reason, and usage_metadata.
+        let mut full_term = make_event(
+            "m2",
+            false,
+            true,
+            Some(adk_rust::Content::new("model").with_text("Hi! How can I help?")),
+        );
+        full_term.llm_response.usage_metadata = Some(adk_rust::UsageMetadata {
+            prompt_token_count: 10,
+            candidates_token_count: 6,
+            total_token_count: 16,
+            ..Default::default()
+        });
+        *scripted_events.lock().unwrap() = vec![
+            make_event(
+                "m2",
+                true,
+                false,
+                Some(adk_rust::Content::new("model").with_text("Hi! ")),
+            ),
+            make_event(
+                "m2",
+                true,
+                false,
+                Some(adk_rust::Content::new("model").with_text("How can I help?")),
+            ),
+            full_term,
+        ];
+        let ge_req_2 = serde_json::to_string(&serde_json::json!({
+            "message": { "role": "user", "parts": [{ "text": "hello" }] },
+            "session_id": "ge-stream-full",
+        }))
+        .unwrap();
+        let full_lines = post_stream_lines(
+            ae_router.clone(),
+            serde_json::json!({
+                "class_method": "streaming_agent_run_with_events",
+                "input": { "request_json": ge_req_2 }
+            }),
+        )
+        .await;
+        assert_eq!(full_lines.len(), 3, "{full_lines:?}");
+        let full_events: Vec<&serde_json::Value> =
+            full_lines.iter().map(|line| &line["events"][0]).collect();
+        assert_eq!(full_events[0]["content"]["parts"][0]["text"], "Hi! ");
+        assert_eq!(
+            full_events[1]["content"]["parts"][0]["text"],
+            "How can I help?"
+        );
+        assert!(
+            full_events[2].get("content").is_none(),
+            "{}",
+            full_events[2]
+        );
+        assert_eq!(full_events[2]["partial"], false);
+        assert_eq!(full_events[2]["turn_complete"], true);
+        assert_eq!(full_events[2]["finish_reason"], "STOP");
+        assert_eq!(full_events[2]["usage_metadata"]["total_token_count"], 16);
+        assert_eq!(
+            collect_texts_and_thoughts(&full_events).0,
+            "Hi! How can I help?"
+        );
+
+        // 3. Single-chunk synthetic_partial (content: None) is skipped, leaving only "Done.".
+        *scripted_events.lock().unwrap() = vec![
+            make_event("m3", true, false, None),
+            make_event(
+                "m3",
+                false,
+                true,
+                Some(adk_rust::Content::new("model").with_text("Done.")),
+            ),
+        ];
+        let ge_req_3 = serde_json::to_string(&serde_json::json!({
+            "message": { "role": "user", "parts": [{ "text": "done" }] },
+            "session_id": "ge-stream-synth",
+        }))
+        .unwrap();
+        let synth_lines = post_stream_lines(
+            ae_router.clone(),
+            serde_json::json!({
+                "class_method": "streaming_agent_run_with_events",
+                "input": { "request_json": ge_req_3 }
+            }),
+        )
+        .await;
+        assert_eq!(synth_lines.len(), 1, "{synth_lines:?}");
+        assert_eq!(synth_lines[0]["events"][0]["partial"], false);
+        assert_eq!(
+            synth_lines[0]["events"][0]["content"]["parts"][0]["text"],
+            "Done."
+        );
+
+        // 4. Multi-turn mixed parts over HTTP: streamed thought + text, deferred function_call
+        //    on turn 1 terminal event, function_response (distinct id), and turn 2 streaming.
+        let deferred_call = adk_rust::Part::FunctionCall {
+            name: "get_report".to_string(),
+            args: serde_json::json!({ "id": "r1" }),
+            id: Some("call-1".to_string()),
+            thought_signature: None,
+        };
+        let tool_resp = adk_rust::Part::FunctionResponse {
+            function_response: adk_rust::FunctionResponseData::new(
+                "get_report",
+                serde_json::json!({ "rows": 42 }),
+            ),
+            id: Some("call-1".to_string()),
+            annotations: None,
+        };
+        *scripted_events.lock().unwrap() = vec![
+            make_event(
+                "turn-1",
+                true,
+                false,
+                Some(adk_rust::Content::new("model").with_thinking("Think 1 ")),
+            ),
+            make_event(
+                "turn-1",
+                true,
+                false,
+                Some(
+                    adk_rust::Content::new("model")
+                        .with_thinking("Think 2")
+                        .with_text("Checking "),
+                ),
+            ),
+            make_event(
+                "turn-1",
+                false,
+                false,
+                Some(adk_rust::Content {
+                    role: "model".to_string(),
+                    parts: vec![
+                        adk_rust::Part::Thinking {
+                            thinking: "Think 1 Think 2".to_string(),
+                            signature: Some("sig-1".to_string()),
+                        },
+                        adk_rust::Part::Text {
+                            text: "Checking ".to_string(),
+                        },
+                        deferred_call,
+                    ],
+                }),
+            ),
+            make_event(
+                "tool-1",
+                false,
+                false,
+                Some(adk_rust::Content {
+                    role: "user".to_string(),
+                    parts: vec![tool_resp],
+                }),
+            ),
+            make_event(
+                "turn-2",
+                true,
+                false,
+                Some(adk_rust::Content::new("model").with_text("Done: ")),
+            ),
+            make_event(
+                "turn-2",
+                false,
+                true,
+                Some(adk_rust::Content::new("model").with_text("Done: 42")),
+            ),
+        ];
+        let ge_req_4 = serde_json::to_string(&serde_json::json!({
+            "message": { "role": "user", "parts": [{ "text": "run" }] },
+            "session_id": "ge-stream-mixed",
+        }))
+        .unwrap();
+        let mixed_lines = post_stream_lines(
+            ae_router,
+            serde_json::json!({
+                "class_method": "streaming_agent_run_with_events",
+                "input": { "request_json": ge_req_4 }
+            }),
+        )
+        .await;
+        assert_eq!(mixed_lines.len(), 6, "{mixed_lines:?}");
+        let mixed_events: Vec<&serde_json::Value> =
+            mixed_lines.iter().map(|line| &line["events"][0]).collect();
+        let (all_text, all_thought) = collect_texts_and_thoughts(&mixed_events);
+        assert_eq!(all_thought, "Think 1 Think 2");
+        assert_eq!(all_text, "Checking Done: 42");
+        assert_eq!(
+            mixed_events[2]["content"]["parts"],
+            serde_json::json!([{
+                "function_call": {
+                    "name": "get_report",
+                    "args": { "id": "r1" },
+                    "id": "call-1"
+                }
+            }])
+        );
+        assert_eq!(
+            mixed_events[3]["content"]["parts"][0]["function_response"]["name"],
+            "get_report"
+        );
+        assert_eq!(mixed_events[4]["content"]["parts"][0]["text"], "Done: ");
+        assert_eq!(mixed_events[5]["content"]["parts"][0]["text"], "42");
+        assert_eq!(mixed_events[5]["turn_complete"], true);
+
+        // 5. Direct StreamedEventDedup check for streamed executable_code + error partial frame.
+        let ctx = StreamRunWithEventsContext {
+            user_id: "u1".to_string(),
+            session_id: "s1".to_string(),
+            ephemeral_session: false,
+            sessions,
+            artifacts,
+        };
+        let mut dedup = StreamedEventDedup::default();
+        let code_part = serde_json::json!({
+            "executable_code": { "language": "PYTHON", "code": "print(1)" }
+        });
+        let p_code = serde_json::json!({
+            "id": "code-ev-1",
+            "invocation_id": "inv-1",
+            "author": APP_NAME,
+            "partial": true,
+            "turn_complete": false,
+            "content": {
+                "role": "model",
+                "parts": [
+                    { "text": "Think", "thought": true },
+                    code_part.clone(),
+                    { "text": "Step 1" }
+                ]
+            },
+            "actions": {}
+        });
+        let f_code = serde_json::json!({
+            "id": "code-ev-1",
+            "invocation_id": "inv-1",
+            "author": APP_NAME,
+            "partial": false,
+            "turn_complete": false,
+            "content": {
+                "role": "model",
+                "parts": [
+                    { "text": "Think", "thought": true },
+                    code_part,
+                    { "text": "Step 1" },
+                    { "function_call": { "name": "render_table", "args": {}, "id": "c-1" } }
+                ]
+            },
+            "actions": {}
+        });
+        let p_out: serde_json::Value = serde_json::from_slice(
+            &format_agent_engine_ndjson_line(
+                &serde_json::to_vec(&p_code).unwrap(),
+                Some(&ctx),
+                &mut dedup,
+            )
+            .await,
+        )
+        .unwrap();
+        assert_eq!(
+            p_out["events"][0]["content"]["parts"]
+                .as_array()
+                .unwrap()
+                .len(),
+            3
+        );
+        let f_out: serde_json::Value = serde_json::from_slice(
+            &format_agent_engine_ndjson_line(
+                &serde_json::to_vec(&f_code).unwrap(),
+                Some(&ctx),
+                &mut dedup,
+            )
+            .await,
+        )
+        .unwrap();
+        assert_eq!(
+            f_out["events"][0]["content"]["parts"],
+            serde_json::json!([
+                { "function_call": { "name": "render_table", "args": {}, "id": "c-1" } }
+            ])
+        );
+
+        let mut partial_with_err = adk_rust::Event::new("inv-err");
+        partial_with_err.author = APP_NAME.to_string();
+        partial_with_err.llm_response.partial = true;
+        partial_with_err.llm_response.error_code = Some("SAFETY".to_string());
+        partial_with_err.llm_response.error_message = Some("blocked".to_string());
+        let raw_with_err = serde_json::to_vec(&partial_with_err).unwrap();
+        let kept = format_agent_engine_ndjson_line(&raw_with_err, Some(&ctx), &mut dedup).await;
+        assert!(!kept.is_empty());
+        let kept_val: serde_json::Value = serde_json::from_slice(&kept).unwrap();
+        assert_eq!(kept_val["events"][0]["error_code"], "SAFETY");
+        assert_eq!(kept_val["events"][0]["partial"], true);
     }
 }

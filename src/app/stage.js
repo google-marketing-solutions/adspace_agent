@@ -22,33 +22,33 @@ const PRESETS = {
   "argon-dark": {
     id: "argon-dark",
     colorMode: "dark",
-    background: "#121317",
-    bgTopLeft: [0.082, 0.086, 0.102],
-    bgTopRight: [0.098, 0.102, 0.122],
-    bgBottomLeft: [0.067, 0.071, 0.086],
-    bgBottomRight: [0.075, 0.078, 0.094],
-    dotRestA: [120 / 255, 128 / 255, 142 / 255],
-    dotRestB: [156 / 255, 166 / 255, 182 / 255],
-    dotHover: [218 / 255, 224 / 255, 235 / 255],
-    dotCore: [248 / 255, 249 / 255, 252 / 255],
-    restAlpha: 0.22,
-    hoverAlpha: 0.88,
+    background: "#0b1310",
+    bgTopLeft: [0.047, 0.086, 0.071],
+    bgTopRight: [0.055, 0.114, 0.088],
+    bgBottomLeft: [0.039, 0.071, 0.059],
+    bgBottomRight: [0.051, 0.094, 0.078],
+    dotRestA: [110 / 255, 146 / 255, 128 / 255],
+    dotRestB: [148 / 255, 186 / 255, 165 / 255],
+    dotHover: [204 / 255, 232 / 255, 216 / 255],
+    dotCore: [247 / 255, 249 / 255, 239 / 255],
+    restAlpha: 0.24,
+    hoverAlpha: 0.9,
     // Wave accents per activity. `tint` colours the field and the crest,
     // `hover` / `core` replace the grey hover palette while the wave is
     // up so the cursor bloom stays in the same hue family.
     accents: {
-      // Google blue 300 / 400 / 100.
+      // AdSpace Sky Cobalt.
       streaming: {
-        tint: [138 / 255, 180 / 255, 248 / 255],
-        hover: [102 / 255, 157 / 255, 246 / 255],
-        core: [211 / 255, 227 / 255, 253 / 255],
+        tint: [108 / 255, 184 / 255, 255 / 255],
+        hover: [74 / 255, 164 / 255, 250 / 255],
+        core: [194 / 255, 226 / 255, 255 / 255],
         bgGain: 0.1,
       },
-      // Google yellow 300 / 400 / 100.
+      // AdSpace Honey.
       authorizing: {
-        tint: [253 / 255, 214 / 255, 99 / 255],
-        hover: [252 / 255, 201 / 255, 52 / 255],
-        core: [254 / 255, 239 / 255, 195 / 255],
+        tint: [252 / 255, 220 / 255, 128 / 255],
+        hover: [248 / 255, 200 / 255, 72 / 255],
+        core: [254 / 255, 242 / 255, 198 / 255],
         bgGain: 0.1,
       },
     },
@@ -56,30 +56,30 @@ const PRESETS = {
   "argon-light": {
     id: "argon-light",
     colorMode: "light",
-    background: "#f8f9fc",
-    bgTopLeft: [0.985, 0.988, 0.996],
-    bgTopRight: [0.960, 0.965, 0.978],
-    bgBottomLeft: [0.965, 0.969, 0.980],
-    bgBottomRight: [0.953, 0.959, 0.973],
-    dotRestA: [140 / 255, 148 / 255, 162 / 255],
-    dotRestB: [110 / 255, 118 / 255, 132 / 255],
-    dotHover: [69 / 255, 71 / 255, 77 / 255],
-    dotCore: [18 / 255, 19 / 255, 23 / 255],
-    restAlpha: 0.2,
-    hoverAlpha: 0.85,
+    background: "#ffffff",
+    bgTopLeft: [1.0, 1.0, 1.0],
+    bgTopRight: [0.988, 0.998, 0.992],
+    bgBottomLeft: [0.994, 0.998, 0.996],
+    bgBottomRight: [0.984, 0.996, 0.988],
+    dotRestA: [112 / 255, 136 / 255, 122 / 255],
+    dotRestB: [82 / 255, 108 / 255, 94 / 255],
+    dotHover: [43 / 255, 58 / 255, 50 / 255],
+    dotCore: [10 / 255, 15 / 255, 12 / 255],
+    restAlpha: 0.22,
+    hoverAlpha: 0.86,
     accents: {
-      // --accent-primary (#1a73e8), then Google blue 700 / 800.
+      // AdSpace Cobalt (#0070d4), deeper hover/core stops.
       streaming: {
-        tint: [26 / 255, 115 / 255, 232 / 255],
-        hover: [11 / 255, 87 / 255, 208 / 255],
-        core: [8 / 255, 66 / 255, 160 / 255],
+        tint: [0 / 255, 112 / 255, 212 / 255],
+        hover: [0 / 255, 84 / 255, 163 / 255],
+        core: [0 / 255, 62 / 255, 125 / 255],
         bgGain: 0.06,
       },
-      // Google yellow 600 / 700 / 800.
+      // AdSpace Honey Ochre.
       authorizing: {
-        tint: [249 / 255, 171 / 255, 0 / 255],
-        hover: [227 / 255, 116 / 255, 0 / 255],
-        core: [176 / 255, 96 / 255, 0 / 255],
+        tint: [244 / 255, 183 / 255, 49 / 255],
+        hover: [201 / 255, 122 / 255, 0 / 255],
+        core: [148 / 255, 93 / 255, 0 / 255],
         bgGain: 0.07,
       },
     },

@@ -321,6 +321,34 @@ async fn every_api_route_requires_the_owning_users_cookie() {
         .await
         .unwrap();
     assert_eq!(resp.status(), StatusCode::FORBIDDEN);
+
+    // 5. Public showcase & pitch deck assets are accessible without a session
+    //    cookie even when Google Sign-In is configured.
+    let head_root = server
+        .http
+        .head(format!("{}/", server.base))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(head_root.status(), StatusCode::OK);
+    for path in [
+        "/",
+        "/index.html",
+        "/pitch-deck.html",
+        "/pitch-deck",
+        "/deck",
+        "/deck.css",
+        "/deck.js",
+        "/showcase.css",
+    ] {
+        let resp = server
+            .http
+            .get(format!("{}{path}", server.base))
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(resp.status(), StatusCode::OK, "{path}");
+    }
 }
 
 #[tokio::test]
@@ -405,28 +433,29 @@ async fn without_sign_in_only_the_anonymous_default_user_exists() {
         .unwrap();
     assert_eq!(resp.status(), StatusCode::FORBIDDEN);
 
-    // Studio keeps GET / -> /app/ while the adk-surface web home sits at /ui/.
-    let no_redirect = reqwest::Client::builder()
-        .redirect(reqwest::redirect::Policy::none())
-        .build()
-        .unwrap();
-    let root_resp = no_redirect
+    // Root GET / serves the marketing showcase (linking to /app/) while the
+    // adk-surface web home remains mounted at /ui/.
+    let root_resp = server
+        .http
         .get(format!("{}/", server.base))
         .send()
         .await
         .unwrap();
-    assert!(
-        root_resp.status().is_redirection(),
-        "{}",
-        root_resp.status()
-    );
-    assert_eq!(
-        root_resp
-            .headers()
-            .get(reqwest::header::LOCATION)
-            .and_then(|v| v.to_str().ok()),
-        Some("/app/")
-    );
+    assert_eq!(root_resp.status(), StatusCode::OK);
+    let root_body = root_resp.text().await.unwrap();
+    assert!(root_body.contains("AdSpace Agent"));
+    assert!(root_body.contains("href=\"/app/\""));
+
+    let deck_resp = server
+        .http
+        .get(format!("{}/pitch-deck.html", server.base))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(deck_resp.status(), StatusCode::OK);
+    let deck_body = deck_resp.text().await.unwrap();
+    assert!(deck_body.contains("href=\"/app/\""));
+    assert!(deck_body.contains("href=\"./index.html\""));
 
     let resp = server
         .http

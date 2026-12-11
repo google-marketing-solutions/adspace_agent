@@ -325,7 +325,8 @@ rejected when staging from GCS.
 
 Two browser surfaces are served from `src/server.rs`:
 
-- **The studio, `/app/`** (also `GET /` redirects to `/app/`) — `src/studio.html`
+- **The showcase, `/`** (plus `/pitch-deck.html`, `/pitch-deck`, `/deck`, and `/index.html`) — `assets/index.html` and `assets/pitch-deck.html` are embedded in the binary and served at the root, linking straight into `/app/`.
+- **The studio, `/app/`** — `src/studio.html`
   loads `<script type="module" src="/app/app.js">`; the client lives in
   `src/app/` as native ES modules and renders A2UI v0.9.1 / `DrawToolset`
   surfaces (`forms` 1.0, `insight` 1.0, `studio` 1.0) plus `render_band_chart`

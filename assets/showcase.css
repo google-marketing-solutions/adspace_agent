@@ -1,0 +1,579 @@
+/*
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/* Shared Design System for AdSpace Agent Showcase — Harmonized with assets/logo.png */
+
+:root {
+  /* Exact Pixel-Sampled Logo Palette */
+  --logo-cream: #fcfcbc;
+  --logo-mint: #7cd890;
+  --logo-seafoam: #bcfcd0;
+  --logo-honey: #fcdc80;
+  --logo-lime: #d4fc7c;
+  --logo-periwinkle: #a4acf8;
+  --logo-sky: #bcd8ec;
+  --logo-cobalt: #0070d4;
+  --logo-teal: #00845c;
+  --logo-emerald: #00bc2c;
+
+  /* Sunlit Cream-Mint Light Theme (Default) */
+  --bg-page: #fdfce9;
+  --bg-elevated: rgba(255, 255, 255, 0.86);
+  --bg-elevated-solid: #ffffff;
+  --bg-subtle: #f2f8ea;
+  --bg-inset: #e5f1da;
+  --bg-translucent: rgba(253, 252, 233, 0.84);
+
+  --ink-primary: #0a0f0c;
+  --ink-secondary: #2b3a32;
+  --ink-muted: #506358;
+
+  --accent-blue: #0070d4;
+  --accent-blue-ink: #0054a3;
+  --accent-blue-soft: rgba(0, 112, 212, 0.11);
+  --accent-green: #00845c;
+  --accent-emerald: #00bc2c;
+  --accent-green-soft: rgba(0, 132, 92, 0.12);
+  --accent-seafoam-soft: rgba(188, 252, 208, 0.65);
+  --accent-amber: #945d00;
+  --accent-amber-fill: #f4b731;
+  --accent-amber-soft: rgba(252, 220, 128, 0.48);
+  --accent-red: #b92b27;
+  --accent-red-soft: rgba(185, 43, 39, 0.11);
+
+  /* Organic SVG Backdrop & Emblem Tokens (Light) */
+  --blob-mint: #7cd890;
+  --blob-honey: #fcdc80;
+  --blob-cream: #fcfcbc;
+  --blob-seafoam: #bcfcd0;
+  --blob-lime: #d4fc7c;
+  --blob-edge: #a4acf8;
+  --blob-sky: #bcd8ec;
+  --emblem-mid: #a8b7eb;
+  --emblem-top: #bcd8ec;
+  --emblem-top-mid: #6392f2;
+
+  --hairline: rgba(10, 15, 12, 0.09);
+  --hairline-strong: rgba(10, 15, 12, 0.16);
+
+  --shadow-card: 0 2px 6px rgba(10, 24, 16, 0.04), 0 12px 28px -12px rgba(10, 24, 16, 0.08);
+  --shadow-elevated: 0 16px 40px -12px rgba(10, 24, 16, 0.14), 0 3px 8px rgba(10, 24, 16, 0.05);
+  --shadow-frame: 0 26px 64px -18px rgba(10, 24, 16, 0.18), 0 4px 14px rgba(10, 24, 16, 0.06);
+
+  --wash-mint: rgba(124, 216, 144, 0.22);
+  --wash-amber: rgba(252, 220, 128, 0.28);
+  --wash-sky: rgba(188, 216, 236, 0.28);
+
+  --code-bg: #0f1a15;
+  --code-ink: #f3f7ec;
+  --code-muted: #9eb5a8;
+
+  --sans: "Google Sans Flex", "Google Sans", "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"] {
+  /* Botanical Pine Midnight Dark Theme — zero purple/violet on dark */
+  --bg-page: #0b1310;
+  --bg-elevated: rgba(18, 30, 25, 0.9);
+  --bg-elevated-solid: #121e19;
+  --bg-subtle: #16251e;
+  --bg-inset: #1d3027;
+  --bg-translucent: rgba(11, 19, 16, 0.86);
+
+  --ink-primary: #f7f9ef;
+  --ink-secondary: #bfd1c7;
+  --ink-muted: #849c8f;
+
+  --accent-blue: #6cb8ff;
+  --accent-blue-ink: #b8dcff;
+  --accent-blue-soft: rgba(108, 184, 255, 0.16);
+  --accent-green: #7cd890;
+  --accent-emerald: #3be060;
+  --accent-green-soft: rgba(124, 216, 144, 0.15);
+  --accent-seafoam-soft: rgba(124, 216, 144, 0.18);
+  --accent-amber: #fcdc80;
+  --accent-amber-fill: #fcdc80;
+  --accent-amber-soft: rgba(252, 220, 128, 0.16);
+  --accent-red: #f28b82;
+  --accent-red-soft: rgba(242, 139, 130, 0.15);
+
+  /* Organic SVG Backdrop & Emblem Tokens (Dark — Pine, Mint, Honey, Deep Sky, ZERO purple) */
+  --blob-mint: #16482b;
+  --blob-honey: #594414;
+  --blob-cream: #1c2c23;
+  --blob-seafoam: #15382c;
+  --blob-lime: #284718;
+  --blob-edge: #1a436e;
+  --blob-sky: #173652;
+  --emblem-mid: #2f72b8;
+  --emblem-top: #9ac9f5;
+  --emblem-top-mid: #3a8ef0;
+
+  --hairline: rgba(247, 249, 239, 0.09);
+  --hairline-strong: rgba(247, 249, 239, 0.18);
+
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.28), 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+  --shadow-elevated: 0 16px 44px -12px rgba(0, 0, 0, 0.68), 0 2px 8px rgba(0, 0, 0, 0.34);
+  --shadow-frame: 0 28px 68px -16px rgba(0, 0, 0, 0.75), 0 6px 16px rgba(0, 0, 0, 0.45);
+
+  --wash-mint: rgba(124, 216, 144, 0.08);
+  --wash-amber: rgba(252, 220, 128, 0.06);
+  --wash-sky: rgba(108, 184, 255, 0.08);
+
+  --code-bg: #070d0a;
+  --code-ink: #f0f5ea;
+  --code-muted: #8aa395;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 240ms var(--ease-out), color 240ms var(--ease-out);
+}
+
+/* Subtle organic grain texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Organic Blob & Radial Wash Layers */
+.ambient-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(680px 440px at 12% 14%, var(--wash-mint), transparent 72%),
+    radial-gradient(580px 400px at 88% 18%, var(--wash-sky), transparent 70%),
+    radial-gradient(540px 380px at 66% 86%, var(--wash-amber), transparent 72%);
+}
+
+.organic-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.organic-bg__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Typography Utilities */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.display-title {
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: -0.038em;
+  line-height: 1.06;
+  color: var(--ink-primary);
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.87em;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--hairline);
+}
+
+/* Brand Lockup */
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 15.5px;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.brand-lockup__mark {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.brand-lockup__tag {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--hairline);
+  color: var(--ink-muted);
+  letter-spacing: 0.03em;
+}
+
+/* Frosted Translucent Surfaces echoing logo.png cloud layers */
+.surface {
+  background: var(--bg-elevated);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.surface--tinted {
+  background: var(--bg-subtle);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+}
+
+.surface--frosted-cloud {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-elevated);
+}
+
+:root[data-theme="dark"] .surface--frosted-cloud {
+  background: rgba(18, 30, 25, 0.86);
+  border-color: rgba(247, 249, 239, 0.14);
+}
+
+/* Pill Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+.btn--sm {
+  padding: 8px 15px;
+  font-size: 13px;
+}
+
+.btn--primary {
+  background: var(--ink-primary);
+  color: var(--bg-page);
+  box-shadow: 0 4px 14px rgba(10, 15, 12, 0.16);
+}
+
+.btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(10, 15, 12, 0.22);
+}
+
+.btn--secondary {
+  background: var(--bg-elevated);
+  backdrop-filter: blur(10px);
+  color: var(--ink-primary);
+  border-color: var(--hairline-strong);
+  box-shadow: 0 2px 6px rgba(10, 15, 12, 0.05);
+}
+
+.btn--secondary:hover {
+  background: var(--bg-elevated-solid);
+  border-color: var(--accent-blue);
+  transform: translateY(-1px);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink-secondary);
+  border-color: transparent;
+}
+
+.btn--ghost:hover {
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+
+.btn--approve {
+  background: var(--accent-green);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .btn--approve {
+  background: var(--accent-emerald);
+  color: #06170b;
+}
+
+.btn--approve:hover {
+  filter: brightness(1.06);
+}
+
+.btn--deny {
+  background: var(--bg-elevated-solid);
+  color: var(--accent-red);
+  border-color: var(--hairline-strong);
+}
+
+.btn--deny:hover {
+  background: var(--accent-red-soft);
+}
+
+/* Tonal Tags in Logo Colors (WCAG AA) */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  border: 1px solid var(--hairline);
+}
+
+.tag--blue {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue-ink);
+  border-color: transparent;
+}
+
+:root[data-theme="dark"] .tag--blue {
+  color: var(--accent-blue);
+}
+
+.tag--green {
+  background: var(--accent-green-soft);
+  color: var(--accent-green);
+  border-color: transparent;
+}
+
+.tag--seafoam {
+  background: var(--accent-seafoam-soft);
+  color: var(--accent-green);
+  border-color: transparent;
+}
+
+.tag--amber {
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber);
+  border-color: transparent;
+}
+
+.tag--red {
+  background: var(--accent-red-soft);
+  color: var(--accent-red);
+  border-color: transparent;
+}
+
+/* Hairline Data Tables */
+.data-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated-solid);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  background: var(--bg-subtle);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--ink-primary);
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table th.is-num,
+.data-table td.is-num {
+  text-align: right;
+}
+
+.data-table th button.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.data-table th button.sort-btn:hover {
+  color: var(--ink-primary);
+}
+
+.data-table th button.sort-btn[aria-sort="ascending"],
+.data-table th button.sort-btn[aria-sort="descending"] {
+  color: var(--accent-blue);
+}
+
+/* Theme toggle icon visibility */
+.icon-sun {
+  display: none;
+}
+
+.icon-moon {
+  display: block;
+}
+
+:root[data-theme="dark"] .icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

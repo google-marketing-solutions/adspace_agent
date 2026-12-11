@@ -69,7 +69,14 @@
         <h1 class="sr-only">AdSpace Agent</h1>
         <a class="brand" href="/app/">
           <span class="brand-mark" aria-hidden="true">
-            <span class="google-symbols filled">robot</span>
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M20 19L35 27L20 35L5 27L20 19Z" fill="#00BC2C" />
+              <path d="M20 12L35 20L20 28L5 20L20 12Z" fill="#00845C" fill-opacity="0.72" />
+              <path d="M20 12L35 20L20 28L5 20L20 12Z" fill="#0070D4" fill-opacity="0.78" />
+              <path d="M20 5L35 13L20 21L5 13L20 5Z" fill="#BCD8EC" fill-opacity="0.86" />
+              <path d="M16.5 11.5L22.5 9.2V14.8L16.5 12.5V11.5Z" fill="#ffffff" />
+              <path d="M24 10.6L26 9.8M24 12H26.4M24 13.4L26 14.2" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
           </span>
           <span><b>AdSpace</b> Agent</span>
         </a>
@@ -385,12 +392,33 @@
       <!-- Google Sign-In Gate (shown when unauthenticated) -->
       <main id="auth-gate" class="auth-gate hidden">
         <div id="auth-stage" class="stage" aria-hidden="true"></div>
+        <div class="auth-organic-bg" aria-hidden="true">
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+            <rect width="1440" height="900" fill="var(--blob-mint)" />
+            <path d="M-80 -40C140 -20 260 110 180 280C110 430 -40 470 -80 520Z" fill="var(--blob-edge)" fill-opacity="0.85" />
+            <path d="M1100 -60C1280 -60 1480 40 1480 260C1480 500 1320 620 1110 580C930 545 880 310 980 140C1030 55 1050 -60 1100 -60Z" fill="var(--blob-honey)" fill-opacity="0.92" />
+            <path d="M1260 130C1390 140 1480 240 1460 400C1440 550 1310 590 1220 500C1140 420 1150 120 1260 130Z" fill="var(--blob-lime)" fill-opacity="0.82" />
+            <path d="M-40 590C120 540 210 650 170 820C140 930 -60 920 -40 590Z" fill="var(--blob-edge)" fill-opacity="0.72" />
+            <path d="M510 50C740 10 990 140 1040 360C1090 580 940 820 680 840C440 858 250 700 260 450C270 220 360 85 510 50Z" fill="var(--blob-cream)" fill-opacity="0.88" />
+            <path d="M240 170C420 105 580 205 610 390C640 580 510 780 310 760C140 740 70 545 110 355C135 245 175 195 240 170Z" fill="var(--blob-seafoam)" fill-opacity="0.78" />
+          </svg>
+        </div>
         <div class="auth-card">
           <div class="auth-brand-row">
             <span class="brand-mark brand-mark-lg" aria-hidden="true">
-              <span class="google-symbols filled">robot</span>
+              <svg viewBox="0 0 40 40" fill="none">
+                <path d="M20 19L35 27L20 35L5 27L20 19Z" fill="#00BC2C" />
+                <path d="M20 12L35 20L20 28L5 20L20 12Z" fill="#00845C" fill-opacity="0.72" />
+                <path d="M20 12L35 20L20 28L5 20L20 12Z" fill="#0070D4" fill-opacity="0.78" />
+                <path d="M20 5L35 13L20 21L5 13L20 5Z" fill="#BCD8EC" fill-opacity="0.86" />
+                <path d="M16.5 11.5L22.5 9.2V14.8L16.5 12.5V11.5Z" fill="#ffffff" />
+                <path d="M24 10.6L26 9.8M24 12H26.4M24 13.4L26 14.2" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" />
+              </svg>
             </span>
-            <h1><b>AdSpace</b> Agent</h1>
+            <div class="auth-brand-text">
+              <h1><b>AdSpace</b> Agent</h1>
+              <p class="auth-tagline">Your agents for ads.</p>
+            </div>
           </div>
           <p class="auth-copy">
             AdSpace Agent is designed to provide a standardized way to integrate an LLM with

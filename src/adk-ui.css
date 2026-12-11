@@ -22,25 +22,25 @@
  * tokens and overlay z-layers).
  */
 :root {
-  --protected-btn-outline: rgba(33, 34, 38, 0.12);
-  --protected-btn-hover: rgba(33, 34, 38, 0.04);
-  --protected-btn-focus: rgba(33, 34, 38, 0.12);
-  --protected-btn-active: rgba(33, 34, 38, 0.06);
-  --primary-btn-bg: #121317;
+  --protected-btn-outline: rgba(10, 15, 12, 0.13);
+  --protected-btn-hover: rgba(0, 112, 212, 0.06);
+  --protected-btn-focus: rgba(0, 112, 212, 0.14);
+  --protected-btn-active: rgba(0, 112, 212, 0.1);
+  --primary-btn-bg: #0a0f0c;
   --primary-btn-fg: #ffffff;
-  --primary-btn-hover: rgba(230, 234, 240, 0.12);
-  --primary-btn-focus: rgba(230, 234, 240, 0.2);
-  --primary-btn-active: rgba(230, 234, 240, 0.12);
-  --dm-surface-gray: #eff2f7;
-  --dm-surface-gray-subtle: #e6eaf0;
-  --dm-text-primary: #121317;
-  --dm-text-secondary: #45474d;
-  --dm-outline: rgba(33, 34, 38, 0.08);
-  --dm-depth-shadow: 0 20px 44px -14px rgba(18, 19, 23, 0.12),
-    0 4px 14px -2px rgba(18, 19, 23, 0.05),
+  --primary-btn-hover: rgba(255, 255, 255, 0.14);
+  --primary-btn-focus: rgba(255, 255, 255, 0.22);
+  --primary-btn-active: rgba(255, 255, 255, 0.14);
+  --dm-surface-gray: #f2f9f4;
+  --dm-surface-gray-subtle: #e4f3e9;
+  --dm-text-primary: #0a0f0c;
+  --dm-text-secondary: #2b3a32;
+  --dm-outline: rgba(10, 15, 12, 0.09);
+  --dm-depth-shadow: 0 20px 44px -14px rgba(10, 24, 16, 0.12),
+    0 4px 14px -2px rgba(10, 24, 16, 0.05),
     inset 0 1px 0 rgba(255, 255, 255, 0.72);
-  --dm-modal-shadow: 0 32px 68px -16px rgba(18, 19, 23, 0.2),
-    0 8px 24px -4px rgba(18, 19, 23, 0.09),
+  --dm-modal-shadow: 0 32px 68px -16px rgba(10, 24, 16, 0.2),
+    0 8px 24px -4px rgba(10, 24, 16, 0.09),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
   /* Overlay layers; the rest of the studio's stacking scale is in studio.css. */
   --z-modal: 2100;
@@ -53,20 +53,20 @@
    Keep both in sync — `scripts/check-dark-tokens.sh` diffs them. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --protected-btn-outline: rgba(230, 234, 240, 0.12);
-    --protected-btn-hover: rgba(230, 234, 240, 0.06);
-    --protected-btn-focus: rgba(230, 234, 240, 0.14);
-    --protected-btn-active: rgba(230, 234, 240, 0.08);
-    --primary-btn-bg: #f8f9fc;
-    --primary-btn-fg: #121317;
-    --primary-btn-hover: rgba(33, 34, 38, 0.12);
-    --primary-btn-focus: rgba(33, 34, 38, 0.2);
-    --primary-btn-active: rgba(33, 34, 38, 0.12);
-    --dm-surface-gray: #212226;
-    --dm-surface-gray-subtle: #2f3034;
-    --dm-text-primary: #f8f9fc;
-    --dm-text-secondary: #b2bbc5;
-    --dm-outline: rgba(230, 234, 240, 0.1);
+    --protected-btn-outline: rgba(247, 249, 239, 0.14);
+    --protected-btn-hover: rgba(124, 216, 144, 0.09);
+    --protected-btn-focus: rgba(108, 184, 255, 0.18);
+    --protected-btn-active: rgba(124, 216, 144, 0.12);
+    --primary-btn-bg: #f7f9ef;
+    --primary-btn-fg: #0a0f0c;
+    --primary-btn-hover: rgba(10, 15, 12, 0.12);
+    --primary-btn-focus: rgba(10, 15, 12, 0.2);
+    --primary-btn-active: rgba(10, 15, 12, 0.12);
+    --dm-surface-gray: #16251e;
+    --dm-surface-gray-subtle: #1f332a;
+    --dm-text-primary: #f7f9ef;
+    --dm-text-secondary: #bfd1c7;
+    --dm-outline: rgba(247, 249, 239, 0.1);
     --dm-depth-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.55),
       0 6px 16px -2px rgba(0, 0, 0, 0.32),
       inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -79,20 +79,20 @@
 /* MIRROR: keep in sync with the `@media (prefers-color-scheme: dark)` block
    above (see scripts/check-dark-tokens.sh). */
 :root[data-theme="dark"] {
-  --protected-btn-outline: rgba(230, 234, 240, 0.12);
-  --protected-btn-hover: rgba(230, 234, 240, 0.06);
-  --protected-btn-focus: rgba(230, 234, 240, 0.14);
-  --protected-btn-active: rgba(230, 234, 240, 0.08);
-  --primary-btn-bg: #f8f9fc;
-  --primary-btn-fg: #121317;
-  --primary-btn-hover: rgba(33, 34, 38, 0.12);
-  --primary-btn-focus: rgba(33, 34, 38, 0.2);
-  --primary-btn-active: rgba(33, 34, 38, 0.12);
-  --dm-surface-gray: #212226;
-  --dm-surface-gray-subtle: #2f3034;
-  --dm-text-primary: #f8f9fc;
-  --dm-text-secondary: #b2bbc5;
-  --dm-outline: rgba(230, 234, 240, 0.1);
+  --protected-btn-outline: rgba(247, 249, 239, 0.14);
+  --protected-btn-hover: rgba(124, 216, 144, 0.09);
+  --protected-btn-focus: rgba(108, 184, 255, 0.18);
+  --protected-btn-active: rgba(124, 216, 144, 0.12);
+  --primary-btn-bg: #f7f9ef;
+  --primary-btn-fg: #0a0f0c;
+  --primary-btn-hover: rgba(10, 15, 12, 0.12);
+  --primary-btn-focus: rgba(10, 15, 12, 0.2);
+  --primary-btn-active: rgba(10, 15, 12, 0.12);
+  --dm-surface-gray: #16251e;
+  --dm-surface-gray-subtle: #1f332a;
+  --dm-text-primary: #f7f9ef;
+  --dm-text-secondary: #bfd1c7;
+  --dm-outline: rgba(247, 249, 239, 0.1);
   --dm-depth-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.55),
     0 6px 16px -2px rgba(0, 0, 0, 0.32),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);

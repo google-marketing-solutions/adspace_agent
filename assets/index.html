@@ -1,0 +1,1014 @@
+<!--
+ Copyright 2026 Google LLC
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+     https://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AdSpace Agent — Agency AI Workspace for Google's Marketing Stack</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 17L32 24.5L18 32L4 24.5L18 17Z' fill='%2300BC2C'/%3E%3Cpath d='M18 10L32 17.5L18 25L4 17.5L18 10Z' fill='%230070D4' fill-opacity='0.88'/%3E%3Cpath d='M18 3L32 10.5L18 18L4 10.5L18 3Z' fill='%23BCD8EC' fill-opacity='0.86'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Your AI workspace for Google's entire marketing stack. Plan, audit, visualize, and safely launch campaigns across Google Ads, GMP, Merchant Center, YouTube, BigQuery, and Drive — using your own permissions."
+    />
+    <meta property="og:title" content="AdSpace Agent — Your Agents for Ads" />
+    <meta
+      property="og:description"
+      content="One AI workspace across Google Ads, CM360, DV360, SA360, Merchant Center, YouTube, BigQuery, Drive, and Vertex AI creative tools — running strictly under your own Google permissions."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./showcase.css" />
+    <link rel="stylesheet" href="./marketing.css" />
+    <script defer src="./marketing.js"></script>
+  </head>
+  <body>
+    <header id="site-header" class="site-header">
+      <div class="container site-header__inner">
+        <a href="#hero" class="brand-lockup" aria-label="AdSpace Agent home">
+          <svg
+            class="brand-lockup__mark"
+            viewBox="0 0 40 40"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M20 19L35 27L20 35L5 27L20 19Z" fill="#00BC2C" />
+            <path d="M20 12L35 20L20 28L5 20L20 12Z" fill="#00845C" fill-opacity="0.72" />
+            <path d="M20 12L35 20L20 28L5 20L20 12Z" fill="#0070D4" fill-opacity="0.78" />
+            <path d="M20 5L35 13L20 21L5 13L20 5Z" fill="#BCD8EC" fill-opacity="0.86" />
+            <path d="M16.5 11.5L22.5 9.2V14.8L16.5 12.5V11.5Z" fill="#ffffff" />
+            <path d="M24 10.6L26 9.8M24 12H26.4M24 13.4L26 14.2" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+          <span>AdSpace Agent</span>
+          <span class="brand-lockup__tag">v0.13.0</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary sections">
+          <a href="#studio-demo">Preview</a>
+          <a href="#stack">Integrations</a>
+          <a href="#security">Security</a>
+          <a href="#architecture">Performance</a>
+          <a href="#deploy">Deploy</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            id="theme-toggle"
+            type="button"
+            class="icon-btn"
+            aria-label="Switch to dark theme"
+            title="Toggle light or dark theme"
+          >
+            <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+          <a id="header-deck-link" href="./pitch-deck.html" class="btn btn--sm btn--secondary header-deck-btn">
+            Pitch Deck
+          </a>
+          <a id="header-app-link" href="/app/" class="btn btn--sm btn--primary">
+            Launch App &rarr;
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section id="hero" class="hero">
+        <div class="organic-bg" aria-hidden="true">
+          <svg class="organic-bg__svg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" fill="none">
+            <rect width="1440" height="760" fill="var(--blob-mint)" />
+            <path d="M-80 -40C140 -20 260 110 180 260C110 390 -40 430 -80 480Z" fill="var(--blob-edge)" fill-opacity="0.85" />
+            <path d="M1120 -60C1280 -60 1480 30 1480 230C1480 440 1320 560 1110 520C930 485 880 270 980 120C1030 45 1060 -60 1120 -60Z" fill="var(--blob-honey)" fill-opacity="0.92" />
+            <path d="M1260 110C1390 120 1480 210 1460 360C1440 500 1310 540 1220 460C1140 390 1150 100 1260 110Z" fill="var(--blob-lime)" fill-opacity="0.82" />
+            <path d="M-40 520C120 470 210 570 170 720C140 810 -60 800 -40 520Z" fill="var(--blob-edge)" fill-opacity="0.72" />
+            <path d="M520 50C740 10 990 120 1040 310C1090 500 940 710 680 730C440 748 250 610 260 390C270 190 360 80 520 50Z" fill="var(--blob-cream)" fill-opacity="0.88" />
+            <path d="M240 150C420 90 580 180 610 340C640 510 510 690 310 670C140 652 70 480 110 310C135 215 175 172 240 150Z" fill="var(--blob-seafoam)" fill-opacity="0.78" />
+          </svg>
+        </div>
+        <div class="container">
+          <div class="hero__grid">
+            <div class="surface--frosted-cloud hero__copy-cloud">
+              <p class="eyebrow hero__eyebrow">
+                YOUR AGENTS FOR ADS &middot; POWERED BY GEMINI
+              </p>
+              <h1 class="display-title hero__title">
+                One agent for Google's entire marketing stack.
+              </h1>
+              <p class="hero__lead">
+                AdSpace Agent gives marketing teams one intelligent workspace to plan, audit,
+                visualize, and safely launch campaigns across Google Ads, GMP, Commerce, Cloud,
+                and creative media — always using your own Google permissions.
+              </p>
+              <div class="hero__cta">
+                <a id="hero-app-cta" href="/app/" class="btn btn--primary">
+                  Launch App &rarr;
+                </a>
+                <a id="hero-deck-cta" href="./pitch-deck.html" class="btn btn--secondary">
+                  12-Slide Pitch Deck
+                </a>
+                <a id="hero-demo-cta" href="#studio-demo" class="btn btn--ghost">
+                  Preview
+                </a>
+              </div>
+              <p class="hero__subnote">
+                Open source (Apache 2.0) &middot; Ready for Cloud Run &amp; Gemini Enterprise
+              </p>
+            </div>
+
+            <div class="hero__artwork">
+              <div class="hero-emblem">
+                <svg
+                  class="hero-emblem__svg"
+                  viewBox="0 0 320 220"
+                  fill="none"
+                  role="img"
+                  aria-label="AdSpace emblem: three translucent layered isometric diamonds with a white megaphone"
+                >
+                  <defs>
+                    <clipPath id="hero-emblem-bot">
+                      <path d="M148 99 Q160 93 172 99 L256 141 Q268 147 256 153 L172 195 Q160 201 148 195 L64 153 Q52 147 64 141 Z" />
+                    </clipPath>
+                    <clipPath id="hero-emblem-mid">
+                      <path d="M148 67 Q160 61 172 67 L256 109 Q268 115 256 121 L172 163 Q160 169 148 163 L64 121 Q52 115 64 109 Z" />
+                    </clipPath>
+                  </defs>
+                  <!-- Bottom layer -->
+                  <path
+                    d="M148 99 Q160 93 172 99 L256 141 Q268 147 256 153 L172 195 Q160 201 148 195 L64 153 Q52 147 64 141 Z"
+                    fill="#00BC2C"
+                  />
+                  <!-- Middle layer + pine-teal overlap -->
+                  <path
+                    d="M148 67 Q160 61 172 67 L256 109 Q268 115 256 121 L172 163 Q160 169 148 163 L64 121 Q52 115 64 109 Z"
+                    fill="var(--emblem-mid)"
+                    fill-opacity="0.76"
+                  />
+                  <path
+                    d="M148 67 Q160 61 172 67 L256 109 Q268 115 256 121 L172 163 Q160 169 148 163 L64 121 Q52 115 64 109 Z"
+                    fill="#00845C"
+                    clip-path="url(#hero-emblem-bot)"
+                  />
+                  <!-- Top layer + blended overlaps -->
+                  <path
+                    d="M148 35 Q160 29 172 35 L256 77 Q268 83 256 89 L172 131 Q160 137 148 131 L64 89 Q52 83 64 77 Z"
+                    fill="var(--emblem-top)"
+                    fill-opacity="0.88"
+                  />
+                  <path
+                    d="M148 35 Q160 29 172 35 L256 77 Q268 83 256 89 L172 131 Q160 137 148 131 L64 89 Q52 83 64 77 Z"
+                    fill="var(--emblem-top-mid)"
+                    fill-opacity="0.84"
+                    clip-path="url(#hero-emblem-mid)"
+                  />
+                  <path
+                    d="M148 35 Q160 29 172 35 L256 77 Q268 83 256 89 L172 131 Q160 137 148 131 L64 89 Q52 83 64 77 Z"
+                    fill="#0070D4"
+                    clip-path="url(#hero-emblem-bot)"
+                  />
+                  <!-- Megaphone glyph -->
+                  <path d="M142 79.5 L150 75.5 L169 81.5 L154 89 Z" fill="#ffffff" />
+                  <path d="M144 83.5 L139.5 88 L144 90.5 L149 86" fill="#ffffff" />
+                  <path
+                    d="M175 84 L184 85.5 M170 89 L177 93 M161 92.5 L164.5 97.5"
+                    stroke="#ffffff"
+                    stroke-width="2.3"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <div class="hero-emblem__wordmark">AdSpace Agent</div>
+                <p class="hero-emblem__tagline">Your agents for ads.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-strip reveal" aria-label="Key product highlights">
+            <div class="metric-cell">
+              <div class="metric-cell__value">13</div>
+              <div class="metric-cell__label">
+                Google marketing, commerce, data, and creative platforms unified in one workspace
+              </div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-cell__value">88%</div>
+              <div class="metric-cell__label">
+                Lower AI prompt overhead so complex multi-account analysis stays fast and affordable
+              </div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-cell__value">0</div>
+              <div class="metric-cell__label">
+                Shared service-account credentials touching client data — 100% per-user Google Sign-In
+              </div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-cell__value">1-Click</div>
+              <div class="metric-cell__label">
+                Human approval gates before any live campaign change or trafficking update ships
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Workspace Preview -->
+      <section id="studio-demo" class="section section--bordered reveal">
+        <div class="ambient-wash" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">01 / INTERACTIVE WORKSPACE</p>
+            <h2>Chat on the left. Live interactive visuals on the right.</h2>
+            <p>
+              Skip walls of static text and endless spreadsheet exports. As you ask questions,
+              AdSpace Agent builds interactive charts, sortable campaign tables, KPI briefings,
+              and side-by-side approval cards right next to your conversation — so your team can
+              spot anomalies, compare performance, and sign off on changes in seconds.
+            </p>
+          </div>
+
+          <div class="demo-controls-bar">
+            <div class="demo-tabs" role="tablist" aria-label="Workspace workflow demonstrations">
+              <button
+                type="button"
+                id="tab-anomaly"
+                class="demo-tab"
+                role="tab"
+                aria-selected="true"
+                data-demo-tab="anomaly"
+              >
+                1. Spot Performance Anomalies
+              </button>
+              <button
+                type="button"
+                id="tab-trafficking"
+                class="demo-tab"
+                role="tab"
+                aria-selected="false"
+                data-demo-tab="trafficking"
+              >
+                2. Safe CM360 Trafficking
+              </button>
+              <button
+                type="button"
+                id="tab-executive"
+                class="demo-tab"
+                role="tab"
+                aria-selected="false"
+                data-demo-tab="executive"
+              >
+                3. Cross-Channel Executive Briefing
+              </button>
+            </div>
+            <a href="/app/" class="demo-live-cta">Open App &rarr;</a>
+          </div>
+
+          <div class="studio-frame" aria-live="polite">
+            <div class="studio-topbar">
+              <a href="/app/" class="studio-brand" title="Open AdSpace Agent (/app/)">
+                <span class="studio-brand-mark" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <path d="M20 19L35 27L20 35L5 27L20 19Z" fill="#00BC2C" />
+                    <path d="M20 12L35 20L20 28L5 20L20 12Z" fill="#00845C" fill-opacity="0.72" />
+                    <path d="M20 12L35 20L20 28L5 20L20 12Z" fill="#0070D4" fill-opacity="0.78" />
+                    <path d="M20 5L35 13L20 21L5 13L20 5Z" fill="#BCD8EC" fill-opacity="0.86" />
+                    <path d="M16.5 11.5L22.5 9.2V14.8L16.5 12.5V11.5Z" fill="#ffffff" />
+                    <path d="M24 10.6L26 9.8M24 12H26.4M24 13.4L26 14.2" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span><b>AdSpace</b> Agent</span>
+              </a>
+
+              <span class="studio-top-divider" aria-hidden="true"></span>
+
+              <span id="studio-demo-status" class="studio-status studio-status--ready" role="status">
+                <i></i>
+                <span id="studio-demo-status-text">ready</span>
+              </span>
+
+              <div class="studio-session-picker">
+                <label for="studio-demo-session">Session</label>
+                <select id="studio-demo-session" aria-label="Preview session">
+                  <option value="anomaly">Q4 Anomaly Audit</option>
+                  <option value="trafficking">CM360 Holiday Launch</option>
+                  <option value="executive">Cross-Stack Q4 Briefing</option>
+                </select>
+                <a href="/app/" class="studio-primary-pill" title="Start a new live session in AdSpace Studio">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                  <span class="studio-btn-label">New Session</span>
+                </a>
+              </div>
+
+              <div class="studio-topbar__right">
+                <button
+                  type="button"
+                  id="studio-demo-settings-btn"
+                  class="studio-icon-btn"
+                  title="Toggle Light / Dark preview theme"
+                  aria-label="Toggle Light or Dark preview theme"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" />
+                  </svg>
+                </button>
+                <span class="studio-user-pill" title="Per-user Google OAuth session in /app/">
+                  <span class="studio-user-avatar" aria-hidden="true">U</span>
+                  <span class="studio-user-name">User</span>
+                  <svg class="studio-user-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="studio-split">
+              <!-- Left Pane: Chat Transcript & Floating Gemini Composer -->
+              <div class="studio-chat-pane">
+                <div class="studio-chat-floating">
+                  <span id="studio-demo-telemetry" class="studio-usage-pill" title="Session token usage &amp; estimated cost (adk_telemetry)">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M13 2L4.5 13.5h6.2L9.5 22l9-11.5h-6.2L13 2z" />
+                    </svg>
+                    <span id="studio-demo-tokens">14,290 tok</span>
+                    <span class="studio-usage-sep">·</span>
+                    <span id="studio-demo-cost" class="studio-usage-cost">$0.0468</span>
+                  </span>
+                  <button
+                    type="button"
+                    id="studio-demo-refresh"
+                    class="studio-quiet-btn"
+                    title="Reset active workflow preview"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                      <path d="M21 3v6h-6" />
+                    </svg>
+                    <span>Refresh</span>
+                  </button>
+                </div>
+
+                <div id="studio-demo-chat" class="studio-transcript"></div>
+
+                <div class="studio-composer-wrap">
+                  <div class="studio-composer">
+                    <span class="studio-attach-btn" aria-hidden="true" title="Attach CSV, image, or PDF in /app/">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                      </svg>
+                    </span>
+                    <div class="studio-composer__placeholder">Message AdSpace Agent…</div>
+                    <a
+                      href="/app/"
+                      class="studio-send-btn"
+                      aria-label="Open AdSpace Studio to send a message"
+                      title="Open live /app/ Studio"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 19V5M5 12l7-7 7 7" />
+                      </svg>
+                    </a>
+                  </div>
+                  <div class="studio-composer-hint">
+                    <span>Enter to send · Shift+Enter for new line</span>
+                    <span>gemini-4-neon</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="studio-pane-resizer" aria-hidden="true"></div>
+
+              <!-- Right Pane: Interactive Canvas -->
+              <div class="studio-canvas-pane">
+                <div id="studio-demo-canvas-tabs" class="studio-canvas-tabs" role="tablist" aria-label="Canvas surfaces"></div>
+                <div class="studio-canvas-viewport">
+                  <div class="studio-canvas-floating">
+                    <button
+                      type="button"
+                      id="studio-demo-export"
+                      class="studio-quiet-btn"
+                      title="Copy active chart or table data as JSON"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                      </svg>
+                      <span>Export JSON</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="studio-demo-clear"
+                      class="studio-quiet-btn"
+                      title="Clear canvas to preview starter surface"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" />
+                      </svg>
+                      <span>Clear</span>
+                    </button>
+                  </div>
+                  <div id="studio-demo-canvas" class="studio-canvas-body"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Connected Google Ecosystem -->
+      <section id="stack" class="section section--bordered reveal">
+        <div class="ambient-wash" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">02 / CONNECTED GOOGLE ECOSYSTEM</p>
+            <h2>Every Google marketing and data platform, unified in one workspace.</h2>
+            <p>
+              Stop jumping between a dozen browser tabs and CSV exports. AdSpace Agent connects
+              natively across your ad platforms, retail feeds, cloud data warehouse, and
+              creative tools — so one question can pull answers across your entire stack.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter integrations by category">
+            <button type="button" id="filter-all" class="filter-btn" data-toolset-filter="all" aria-pressed="true">
+              All 13 Platforms
+            </button>
+            <button type="button" id="filter-ads" class="filter-btn" data-toolset-filter="ads" aria-pressed="false">
+              Ad Platforms (5)
+            </button>
+            <button type="button" id="filter-commerce" class="filter-btn" data-toolset-filter="commerce" aria-pressed="false">
+              Commerce &amp; Video (4)
+            </button>
+            <button type="button" id="filter-data" class="filter-btn" data-toolset-filter="data" aria-pressed="false">
+              Data &amp; Files (3)
+            </button>
+            <button type="button" id="filter-genai" class="filter-btn" data-toolset-filter="genai" aria-pressed="false">
+              Creative AI (1)
+            </button>
+          </div>
+
+          <div class="toolset-grid">
+            <article class="surface toolset-card" data-toolset-cat="ads">
+              <div class="toolset-card__top">
+                <h3 class="toolset-card__title">Google Ads</h3>
+                <span class="tag tag--blue">Paid Search &amp; PMax</span>
+              </div>
+              <p class="toolset-card__desc">
+                Ask about campaign performance, uncover audience trends, audit account changes,
+                and diagnose anomalies in plain language.
+              </p>
+              <div class="toolset-card__meta">
+                <span class="tag">Live Analytics</span>
+                <span class="tag">Approval-Gated Edits</span>
+              </div>
+            </article>
+
+            <article class="surface toolset-card" data-toolset-cat="ads">
+              <div class="toolset-card__top">
+                <h3 class="toolset-card__title">Campaign Manager 360</h3>
+                <span class="tag tag--green">Ad Serving</span>
+              </div>
+              <p class="toolset-card__desc">
+                Upload trafficking sheets, validate every row, review exact diffs against live
+                campaigns, and publish with one-click sign-off.
+              </p>
+              <div class="toolset-card__meta">
+                <span class="tag">Sheet Validation</span>
+                <span class="tag">Safe Trafficking</span>
+              </div>
+            </article>
+
+            <article class="surface toolset-card" data-toolset-cat="ads">
+              <div class="toolset-card__top">
+                <h3 class="toolset-card__title">Display &amp; Video 360</h3>
+                <span class="tag tag--blue">Programmatic</span>
+              </div>
+              <p class="toolset-card__desc">
+                Explore advertisers, insertion orders, line items, creatives, and targeting setups
+                across your programmatic buys.
+              </p>
+              <div class="toolset-card__meta">
+                <span class="tag">Campaign Audits</span>
+                <span class="tag">Creative Insights</span>
+              </div>
+            </article>
+
+            <article class="surface toolset-card" data-toolset-cat="ads">
+              <div class="toolset-card__top">
+                <h3 class="toolset-card__title">Search Ads 360</h3>
+                <span class="tag tag--blue">Enterprise Search</span>
+              </div>
+              <p class="toolset-card__desc">
+                Pull cross-engine search performance, custom columns, and account rollups in
+                seconds without manual report builders.
+              </p>
+              <div class="toolset-card__meta">
+                <span class="tag">Cross-Engine</span>
+                <span class="tag">Custom Columns</span>
+              </div>
+            </article>
+
+            <article class="surface toolset-card" data-toolset-cat="ads">
+              <div class="toolset-card__top">
+                <h3 class="toolset-card__title">Bid Manager</h3>
+                <span class="tag tag--blue">Reporting</span>
+              </div>
+              <p class="toolset-card__desc">
+                Create, run, and pull scheduled programmatic reports straight into your workspace
+                for instant charts and summaries.
+              </p>
+              <div class="toolset-card__meta">
+                <span class="tag">Instant Reports</span>
+                <span class="tag">Exportable CSVs</span>
+              </div>
+            </article>
+
+            <article class="surface toolset-card" data-toolset-cat="commerce">
+              <div class="toolset-card__top">
+                <h3 class="toolset-card__title">Merchant Center Products</h3>
+                <span class="tag tag--blue">Retail &amp; Shopping</span>
+              </div>
+              <p class="toolset-card__desc">
+                Audit product catalogs, catch feed disapprovals early, and fix listing issues
+                before they drain Shopping performance.
+              </p>
+              <div class="toolset-card__meta">
+                <span class="tag">Feed Health</span>
+                <span class="tag">Disapproval Alerts</span>
+              </div>
+            </article>
+
+            <article class="surface toolset-card" data-toolset-cat="commerce">
+              <div class="toolset-card__top">
+                <h3 class="toolset-card__title">Merchant Center Inventories</h3>
+                <span class="tag tag--blue">Omnichannel Retail</span>
+              </div>
+              <p class="toolset-card__desc">
+                Check local store and regional product availability to keep Shopping and local
+                inventory ads aligned with stock.
+              </p>
+              <div class="toolset-card__meta">
+                <span class="tag">Local Inventory</span>
+                <span class="tag">Regional Stock</span>
+              </div>
+            </article>
+
+            <article class="surface toolset-card" data-toolset-cat="commerce">
+              <div class="toolset-card__top">
+                <h3 class="toolset-card__title">Merchant Center Reports</h3>
+                <span class="tag tag--blue">Shopping Analytics</span>
+              </div>
+              <p class="toolset-card__desc">
+                Compare product performance, price competitiveness, and category visibility right
+                alongside your ad spend.
+              </p>
+              <div class="toolset-card__meta">
+                <span class="tag">Price Benchmarks</span>
+                <span class="tag">Product Insights</span>
+              </div>
+            </article>
+
+            <article class="surface toolset-card" data-toolset-cat="commerce">
+              <div class="toolset-card__top">
+                <h3 class="toolset-card__title">YouTube</h3>
+                <span class="tag tag--blue">Video &amp; Channels</span>
+              </div>
+              <p class="toolset-card__desc">
+                Search channels, analyze video performance, pull transcripts and comments, and
+                evaluate creative resonance.
+              </p>
+              <div class="toolset-card__meta">
+                <span class="tag">Video Audits</span>
+                <span class="tag">Transcripts</span>
+              </div>
+            </article>
+
+            <article class="surface toolset-card" data-toolset-cat="data">
+              <div class="toolset-card__top">
+                <h3 class="toolset-card__title">BigQuery</h3>
+                <span class="tag tag--green">Data Warehouse</span>
+              </div>
+              <p class="toolset-card__desc">
+                Ask questions across your attribution tables and first-party datasets with
+                automatic read-only safety and spend guardrails.
+              </p>
+              <div class="toolset-card__meta">
+                <span class="tag">Read-Only Safe</span>
+                <span class="tag">Spend Protected</span>
+              </div>
+            </article>
+
+            <article class="surface toolset-card" data-toolset-cat="data">
+              <div class="toolset-card__top">
+                <h3 class="toolset-card__title">Google Drive</h3>
+                <span class="tag tag--blue">Briefs &amp; Plans</span>
+              </div>
+              <p class="toolset-card__desc">
+                Pull campaign briefs, media plans, and trafficking sheets straight from My Drive
+                and Shared Drives into your conversation.
+              </p>
+              <div class="toolset-card__meta">
+                <span class="tag">Shared Drives</span>
+                <span class="tag">Instant Import</span>
+              </div>
+            </article>
+
+            <article class="surface toolset-card" data-toolset-cat="data">
+              <div class="toolset-card__top">
+                <h3 class="toolset-card__title">Cloud Storage</h3>
+                <span class="tag tag--blue">Media &amp; Exports</span>
+              </div>
+              <p class="toolset-card__desc">
+                Browse team buckets read-only to bring large campaign exports, feeds, and creative
+                assets straight into your analysis.
+              </p>
+              <div class="toolset-card__meta">
+                <span class="tag">Read-Only Access</span>
+                <span class="tag">Large Exports</span>
+              </div>
+            </article>
+
+            <article class="surface toolset-card" data-toolset-cat="genai">
+              <div class="toolset-card__top">
+                <h3 class="toolset-card__title">Vertex AI Creative Studio</h3>
+                <span class="tag tag--amber">Generative Media</span>
+              </div>
+              <p class="toolset-card__desc">
+                Analyze YouTube video creatives and generate fresh campaign imagery and video
+                concepts directly inside your workspace.
+              </p>
+              <div class="toolset-card__meta">
+                <span class="tag">Image &amp; Video Gen</span>
+                <span class="tag">Creative Analysis</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="surface--tinted always-on-strip">
+            <div>
+              <strong>Built-In Intelligence</strong>
+              <span style="color: var(--ink-secondary); font-size: 14px; margin-left: 8px;">
+                Available in every conversation
+              </span>
+            </div>
+            <div class="always-on-strip__items">
+              <span class="tag">Anomaly Detection</span>
+              <span class="tag">Interactive Charts</span>
+              <span class="tag">File Exports</span>
+              <span class="tag">Agency Playbooks</span>
+              <span class="tag">Google Search</span>
+              <span class="tag">Web Page Context</span>
+              <span class="tag">Google Maps</span>
+              <span class="tag">Live Data Analysis</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Enterprise Security & Control -->
+      <section id="security" class="section section--bordered reveal">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">03 / ENTERPRISE SECURITY &amp; CONTROL</p>
+            <h2>Built for agencies: zero shared passwords or service accounts.</h2>
+            <p>
+              Every query and campaign action runs strictly under the signed-in team member's own
+              Google permissions. Client ad accounts and data warehouses stay isolated — with human
+              sign-off before anything goes live.
+            </p>
+          </div>
+
+          <div class="security-layout">
+            <div class="surface security-diagram">
+              <svg viewBox="0 0 580 350" fill="none" role="img" aria-label="Security architecture diagram separating user permissions from AI model infrastructure">
+                <!-- Signed-in Browser Box -->
+                <rect x="14" y="20" width="156" height="92" rx="12" fill="var(--bg-subtle)" stroke="var(--hairline-strong)" />
+                <text x="28" y="48" font-family="var(--sans)" font-size="13" font-weight="650" fill="var(--ink-primary)">Signed-In User</text>
+                <text x="28" y="68" font-family="var(--mono)" font-size="10" fill="var(--ink-muted)">Google Sign-In</text>
+                <text x="28" y="86" font-family="var(--mono)" font-size="10" fill="var(--accent-blue)">Own Permissions</text>
+
+                <!-- Server Boundary -->
+                <rect x="196" y="14" width="194" height="320" rx="14" fill="var(--bg-page)" stroke="var(--hairline-strong)" />
+                <text x="210" y="42" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink-muted)">ADSPACE AGENT</text>
+
+                <rect x="210" y="58" width="166" height="58" rx="9" fill="var(--bg-elevated)" stroke="var(--hairline)" />
+                <text x="222" y="81" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-primary)">Private Token Vault</text>
+                <text x="222" y="99" font-family="var(--mono)" font-size="10" fill="var(--ink-muted)">Never sent to browser</text>
+
+                <rect x="210" y="130" width="166" height="68" rx="9" fill="var(--accent-blue-soft)" stroke="var(--accent-blue)" stroke-opacity="0.35" />
+                <text x="222" y="153" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-primary)">Per-User Access</text>
+                <text x="222" y="171" font-family="var(--mono)" font-size="10" fill="var(--ink-secondary)">Encrypted &amp; Isolated</text>
+                <text x="222" y="186" font-family="var(--mono)" font-size="10" fill="var(--accent-blue)">Least-Privilege Scopes</text>
+
+                <rect x="210" y="212" width="166" height="52" rx="9" fill="var(--accent-amber-soft)" stroke="var(--accent-amber)" stroke-opacity="0.35" />
+                <text x="222" y="234" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-primary)">Approval Gate</text>
+                <text x="222" y="251" font-family="var(--mono)" font-size="10" fill="var(--accent-amber)">Owner Sign-Off</text>
+
+                <rect x="210" y="276" width="166" height="44" rx="9" fill="var(--bg-elevated)" stroke="var(--hairline)" />
+                <text x="222" y="295" font-family="var(--sans)" font-size="11.5" font-weight="600" fill="var(--ink-primary)">AI Model Layer</text>
+                <text x="222" y="310" font-family="var(--mono)" font-size="9.5" fill="var(--ink-muted)">Gemini &amp; Media only</text>
+
+                <!-- Right Targets -->
+                <rect x="416" y="28" width="150" height="128" rx="12" fill="var(--accent-green-soft)" stroke="var(--accent-green)" stroke-opacity="0.4" />
+                <text x="430" y="54" font-family="var(--sans)" font-size="12.5" font-weight="650" fill="var(--ink-primary)">Client Accounts</text>
+                <text x="430" y="74" font-family="var(--mono)" font-size="10" fill="var(--ink-secondary)">Google Ads / CM360</text>
+                <text x="430" y="92" font-family="var(--mono)" font-size="10" fill="var(--ink-secondary)">DV360 / SA360 / Drive</text>
+                <text x="430" y="110" font-family="var(--mono)" font-size="10" fill="var(--ink-secondary)">BigQuery (Read-Only)</text>
+                <text x="430" y="138" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--accent-green)">USER PERMISSIONS ONLY</text>
+
+                <rect x="416" y="220" width="150" height="100" rx="12" fill="var(--bg-subtle)" stroke="var(--hairline-strong)" />
+                <text x="430" y="246" font-family="var(--sans)" font-size="12.5" font-weight="650" fill="var(--ink-primary)">AI &amp; Media Models</text>
+                <text x="430" y="266" font-family="var(--mono)" font-size="10" fill="var(--ink-secondary)">Gemini Reasoning</text>
+                <text x="430" y="284" font-family="var(--mono)" font-size="10" fill="var(--ink-secondary)">Image &amp; Video Gen</text>
+                <text x="430" y="306" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink-muted)">ISOLATED FROM DATA</text>
+
+                <!-- Connectors -->
+                <line x1="170" y1="66" x2="196" y2="66" stroke="var(--accent-blue)" stroke-width="2" />
+                <line x1="376" y1="162" x2="416" y2="92" stroke="var(--accent-green)" stroke-width="2" />
+                <line x1="376" y1="298" x2="416" y2="274" stroke="var(--ink-muted)" stroke-width="2" stroke-dasharray="4 3" />
+
+                <!-- Consent Popup loop -->
+                <rect x="14" y="140" width="156" height="84" rx="12" fill="var(--bg-subtle)" stroke="var(--hairline)" />
+                <text x="28" y="166" font-family="var(--sans)" font-size="12.5" font-weight="600" fill="var(--ink-primary)">On-Demand Consent</text>
+                <text x="28" y="185" font-family="var(--mono)" font-size="10" fill="var(--ink-secondary)">Approve Only Needed</text>
+                <text x="28" y="203" font-family="var(--mono)" font-size="10" fill="var(--ink-muted)">Resumes same turn</text>
+                <line x1="170" y1="180" x2="210" y2="164" stroke="var(--accent-blue)" stroke-width="1.6" stroke-dasharray="3 3" />
+              </svg>
+              <p class="security-diagram__caption">
+                User credentials stay encrypted on the server, isolated per person, and are never
+                exposed to the browser or shared across accounts.
+              </p>
+            </div>
+
+            <div class="pillar-list">
+              <div class="surface pillar-card">
+                <div class="pillar-card__head">
+                  <h3>Ask Only What You Need</h3>
+                  <span class="tag tag--blue">Just-in-time access</span>
+                </div>
+                <p>
+                  Each platform requests only the narrowest read permission required. When a task
+                  needs a new account or tool, a quick Google consent prompt appears and resumes
+                  right where you left off.
+                </p>
+              </div>
+
+              <div class="surface pillar-card">
+                <div class="pillar-card__head">
+                  <h3>Human Sign-Off Before Changes Go Live</h3>
+                  <span class="tag tag--amber">Approval gate</span>
+                </div>
+                <p>
+                  Nothing mutates a live campaign silently. Trafficking updates, batch edits, and
+                  ad-server changes pause for side-by-side diff review and explicit approval from
+                  the signed-in owner.
+                </p>
+              </div>
+
+              <div class="surface pillar-card">
+                <div class="pillar-card__head">
+                  <h3>Built-In Warehouse Spend Guardrails</h3>
+                  <span class="tag tag--green">Cost protected</span>
+                </div>
+                <p>
+                  BigQuery analysis stays strictly read-only by default and automatically checks
+                  query size before running — blocking runaway queries before they hit your cloud
+                  bill.
+                </p>
+              </div>
+
+              <div class="surface pillar-card">
+                <div class="pillar-card__head">
+                  <h3>Trustworthy Numbers, Not AI Guesswork</h3>
+                  <span class="tag">Exact math</span>
+                </div>
+                <p>
+                  Rolling baselines, anomaly detection, and account timezones are computed
+                  deterministically — giving teams reliable, audit-ready metrics instead of
+                  hallucinated math.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Performance, Scale & Flexibility -->
+      <section id="architecture" class="section section--bordered reveal">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">04 / SPEED, SCALE &amp; FLEXIBILITY</p>
+            <h2>Fast answers, lower AI costs, tailored to your agency.</h2>
+            <p>
+              Connecting enterprise ad platforms normally bloats AI prompts and slows down every
+              response. AdSpace Agent loads only the capabilities your question actually needs —
+              keeping conversations snappy and costs predictable.
+            </p>
+          </div>
+
+          <div class="surface token-lab">
+            <div class="token-lab__head">
+              <div>
+                <h3 class="token-lab__title">On-Demand Capability Loading</h3>
+                <p id="token-mode-note" class="token-lab__sub">
+                  Loads read-only reporting tools first and holds heavy campaign-editing tools back until you ask to make a change — cutting prompt bloat by 88%.
+                </p>
+              </div>
+              <div class="segmented" role="group" aria-label="Compare prompt efficiency modes">
+                <button type="button" id="token-mode-lazy" aria-pressed="true">
+                  AdSpace Smart Loading
+                </button>
+                <button type="button" id="token-mode-eager" aria-pressed="false">
+                  Traditional All-at-Once
+                </button>
+              </div>
+            </div>
+
+            <div class="token-bar-track" aria-hidden="true">
+              <div id="token-seg-base" class="token-seg token-seg--base" style="width: 5%"></div>
+              <div id="token-seg-reads" class="token-seg token-seg--reads" style="width: 12%"></div>
+              <div id="token-seg-writes" class="token-seg token-seg--writes" style="width: 0%"></div>
+            </div>
+
+            <div class="token-legend">
+              <div class="token-legend__items">
+                <span class="token-legend__item"><span class="swatch" style="background: var(--ink-muted)"></span> Core Assistant (~8k)</span>
+                <span class="token-legend__item"><span class="swatch" style="background: var(--accent-blue)"></span> Active Reporting Tools (~12k)</span>
+                <span class="token-legend__item"><span class="swatch" style="background: var(--accent-amber)"></span> Deferred Editing Tools (~150k saved)</span>
+              </div>
+              <strong id="token-total-readout" class="mono tabular">~20k tokens / turn (-88%)</strong>
+            </div>
+          </div>
+
+          <div class="eng-grid">
+            <article class="surface eng-card">
+              <p class="eyebrow">CUSTOM AGENCY PLAYBOOKS</p>
+              <h3>Encode Your Team's Best Practices</h3>
+              <p>
+                Turn your agency's pacing checklists, QA rules, and reporting SOPs into reusable
+                playbooks that load automatically when relevant — and update them anytime without
+                redeploying.
+              </p>
+            </article>
+
+            <article class="surface eng-card">
+              <p class="eyebrow">BUILT-IN DATA SCIENCE</p>
+              <h3>From Raw Exports to Executive Charts</h3>
+              <p>
+                Crunch CSV uploads, run statistical forecasts, and generate presentation-ready
+                visuals automatically in secure cloud sandboxes — no local scripts or spreadsheet
+                wrangling.
+              </p>
+            </article>
+
+            <article class="surface eng-card">
+              <p class="eyebrow">LIVE MODEL CONTROL</p>
+              <h3>Always on the Latest Gemini Models</h3>
+              <p>
+                Admins can switch reasoning, image, and video models right from workspace settings
+                while tracking real-time token usage and estimated spend per session.
+              </p>
+            </article>
+
+            <article class="surface eng-card">
+              <p class="eyebrow">LIGHTWEIGHT BY DESIGN</p>
+              <h3>Zero Bloat, Instant Startup</h3>
+              <p>
+                Ships as one lean, self-contained application with minimal footprint — making it
+                effortless for your IT team to host, secure, and scale across accounts.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Deploy Anywhere -->
+      <section id="deploy" class="section section--bordered reveal">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">05 / DEPLOY ANYWHERE</p>
+            <h2>Run on your laptop, Cloud Run, or Gemini Enterprise.</h2>
+            <p>
+              Try it locally in minutes, roll it out to your entire agency on Google Cloud Run,
+              or connect it directly inside Gemini Enterprise with rich interactive cards.
+            </p>
+          </div>
+
+          <div class="surface deploy-panel">
+            <div class="deploy-tabs">
+              <div class="deploy-tab-group" role="tablist" aria-label="Deployment targets">
+                <button type="button" id="deploy-tab-local" class="deploy-tab" role="tab" aria-selected="true" data-deploy-tab="local">
+                  Run Locally
+                </button>
+                <button type="button" id="deploy-tab-cloudrun" class="deploy-tab" role="tab" aria-selected="false" data-deploy-tab="cloudrun">
+                  Cloud Run
+                </button>
+                <button type="button" id="deploy-tab-enterprise" class="deploy-tab" role="tab" aria-selected="false" data-deploy-tab="enterprise">
+                  Gemini Enterprise
+                </button>
+              </div>
+              <button type="button" id="deploy-copy-btn" class="btn btn--sm btn--secondary">
+                Copy commands
+              </button>
+            </div>
+            <div class="deploy-code-wrap">
+              <p id="deploy-code-caption" class="deploy-code-caption"></p>
+              <pre id="deploy-code-pre" class="deploy-pre"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing CTA -->
+      <section class="section reveal" style="padding-top: 24px;">
+        <div class="container">
+          <div class="cta-banner">
+            <div class="organic-bg" aria-hidden="true">
+              <svg class="organic-bg__svg" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice" fill="none">
+                <rect width="1200" height="260" fill="var(--blob-mint)" />
+                <path d="M840 -40C1020 -40 1220 20 1220 140C1220 260 1030 290 880 230C750 180 730 -40 840 -40Z" fill="var(--blob-honey)" fill-opacity="0.9" />
+                <path d="M1020 30C1140 40 1230 130 1190 240C1150 310 1000 280 960 200C920 120 940 24 1020 30Z" fill="var(--blob-lime)" fill-opacity="0.78" />
+                <path d="M180 -30C420 -50 680 10 730 140C780 270 560 320 320 290C120 265 40 120 180 -30Z" fill="var(--blob-cream)" fill-opacity="0.86" />
+                <path d="M-30 20C140 -20 310 50 320 160C330 270 150 300 -30 260Z" fill="var(--blob-seafoam)" fill-opacity="0.76" />
+              </svg>
+            </div>
+            <div class="cta-banner__inner">
+              <div class="cta-banner__copy">
+                <h2>Ready to see AdSpace Agent in action?</h2>
+                <p>
+                  Open the workspace to try it yourself, or share the 12-slide interactive pitch
+                  deck with your team and leadership.
+                </p>
+              </div>
+              <div class="cta-banner__actions">
+                <a id="footer-app-cta" href="/app/" class="btn btn--primary">
+                  Launch App &rarr;
+                </a>
+                <a id="footer-deck-cta" href="./pitch-deck.html" class="btn btn--secondary">
+                  Pitch Deck
+                </a>
+                <a
+                  href="https://github.com/google-marketing-solutions/adspace_agent"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="btn btn--secondary"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer">
+      <div class="container site-footer__inner">
+        <div>
+          <strong>AdSpace Agent</strong> &middot; Apache License 2.0 &middot;
+          <span>This is not an officially supported Google product.</span>
+        </div>
+        <div class="site-footer__links">
+          <a href="/app/">Launch App</a>
+          <a href="./pitch-deck.html">Pitch Deck</a>
+          <a href="#studio-demo">Preview</a>
+          <a href="#stack">Integrations</a>
+          <a href="#security">Security</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

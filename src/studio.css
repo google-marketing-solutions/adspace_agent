@@ -15,42 +15,52 @@
  */
 
 /* AdSpace Agent — Studio Workspace Stylesheet
- * Inspired by the Google DeepMind Gemini design language (https://deepmind.google/models/gemini/)
+ * Harmonized with the AdSpace layered-diamond logo palette (`assets/logo.png`)
  * Pure CSS implementation — zero external images or font dependencies.
  */
 :root {
-  --bg-canvas: #f8f9fc;
-  --bg-primary: #eff2f7;
+  --bg-canvas: #ffffff;
+  --bg-primary: #f2f9f4;
   --bg-secondary: rgba(255, 255, 255, 0.88);
+  --bg-chat-start: #f7fdf9;
+  --bg-chat-mid: #f3fbf6;
+  --bg-chat-end: #fcfefd;
   --surface-card: #ffffff;
-  --text-primary: #121317;
-  --text-secondary: #45474d;
-  --text-muted: #5f6368;
-  --brand-text: #121317;
-  --border-default: rgba(33, 34, 38, 0.08);
-  --border-strong: rgba(33, 34, 38, 0.14);
-  --accent-primary: #1a73e8;
-  /* #137333 (Google green 700) clears WCAG AA at 12px on --bg-primary; #188038 did not. */
-  --accent-success: #137333;
-  --accent-warning: #d97706;
-  --accent-error: #d93025;
-  --accent-wash: rgba(33, 34, 38, 0.05);
+  --text-primary: #0a0f0c;
+  --text-secondary: #2b3a32;
+  --text-muted: #506358;
+  --brand-text: #0a0f0c;
+  --border-default: rgba(10, 15, 12, 0.09);
+  --border-strong: rgba(10, 15, 12, 0.16);
+  --accent-primary: #0070d4;
+  /* #00845c (AdSpace Pine Teal) clears WCAG AA at 12px on --bg-primary (#f2f9f4). */
+  --accent-success: #00845c;
+  --accent-warning: #945d00;
+  --accent-error: #b92b27;
+  --accent-wash: rgba(10, 15, 12, 0.05);
+  /* Organic logo backdrop tokens (used by Sign-In gate & subtle workspace wash). */
+  --blob-mint: #7cd890;
+  --blob-honey: #fcdc80;
+  --blob-cream: #fcfcbc;
+  --blob-seafoam: #bcfcd0;
+  --blob-lime: #d4fc7c;
+  --blob-edge: #a4acf8;
   /* Tinted surfaces: "info" (streaming / user bubble) and "warn" (authorizing).
      Each has a fill, a foreground, a ring and a spinner colour; the dark
      theme overrides all of them so the pills and bubble invert with the rest. */
-  --tint-info-bg: #d6edff;
-  --tint-info-fg: #0b3d91;
-  --tint-info-ring: rgba(26, 115, 232, 0.28);
-  --tint-info-spin: #0b57d0;
-  --tint-warn-bg: #fef3cd;
-  --tint-warn-fg: #7a3e00;
-  --tint-warn-ring: rgba(249, 171, 0, 0.38);
-  --tint-warn-spin: #e37400;
-  --ring: rgba(18, 19, 23, 0.14);
-  --shadow-sm: 0 2px 8px rgba(18, 19, 23, 0.04), 0 1px 2px rgba(18, 19, 23, 0.02);
-  --shadow-md: 0 12px 32px -12px rgba(18, 19, 23, 0.08), 0 2px 8px -2px rgba(18, 19, 23, 0.04);
-  --shadow-lg: 0 24px 52px -12px rgba(18, 19, 23, 0.16), 0 6px 18px -4px rgba(18, 19, 23, 0.08),
-    0 1px 3px rgba(18, 19, 23, 0.05);
+  --tint-info-bg: #dff0ff;
+  --tint-info-fg: #004e96;
+  --tint-info-ring: rgba(0, 112, 212, 0.28);
+  --tint-info-spin: #0070d4;
+  --tint-warn-bg: #fef2cc;
+  --tint-warn-fg: #7a4c00;
+  --tint-warn-ring: rgba(244, 183, 49, 0.45);
+  --tint-warn-spin: #c97a00;
+  --ring: rgba(0, 112, 212, 0.28);
+  --shadow-sm: 0 2px 8px rgba(10, 24, 16, 0.04), 0 1px 2px rgba(10, 24, 16, 0.02);
+  --shadow-md: 0 12px 32px -12px rgba(10, 24, 16, 0.09), 0 2px 8px -2px rgba(10, 24, 16, 0.04);
+  --shadow-lg: 0 24px 52px -12px rgba(10, 24, 16, 0.16), 0 6px 18px -4px rgba(10, 24, 16, 0.08),
+    0 1px 3px rgba(10, 24, 16, 0.05);
   --sans: "Google Sans Flex", "Google Sans", "Google Sans Text", "Inter", -apple-system,
     BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --mono: "Google Sans Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
@@ -70,30 +80,39 @@
    Keep both in sync — `scripts/check-dark-tokens.sh` diffs them. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg-canvas: #121317;
-    --bg-primary: #18191d;
-    --bg-secondary: rgba(18, 19, 23, 0.88);
-    --surface-card: #18191d;
-    --text-primary: #f8f9fc;
-    --text-secondary: #b2bbc5;
-    --text-muted: #8a94a0;
-    --brand-text: #f8f9fc;
-    --border-default: rgba(230, 234, 240, 0.09);
-    --border-strong: rgba(230, 234, 240, 0.16);
-    --accent-primary: #8ab4f8;
-    --accent-success: #81c995;
-    --accent-warning: #fdd663;
+    --bg-canvas: #0b1310;
+    --bg-primary: #13201a;
+    --bg-secondary: rgba(11, 19, 16, 0.88);
+    --bg-chat-start: #0f2119;
+    --bg-chat-mid: #0c1a14;
+    --bg-chat-end: #0b1310;
+    --surface-card: #121e19;
+    --text-primary: #f7f9ef;
+    --text-secondary: #bfd1c7;
+    --text-muted: #849c8f;
+    --brand-text: #f7f9ef;
+    --border-default: rgba(247, 249, 239, 0.09);
+    --border-strong: rgba(247, 249, 239, 0.18);
+    --accent-primary: #6cb8ff;
+    --accent-success: #7cd890;
+    --accent-warning: #fcdc80;
     --accent-error: #f28b82;
-    --accent-wash: rgba(230, 234, 240, 0.06);
-    --tint-info-bg: rgba(138, 180, 248, 0.16);
-    --tint-info-fg: #aecbfa;
-    --tint-info-ring: rgba(138, 180, 248, 0.4);
-    --tint-info-spin: #8ab4f8;
-    --tint-warn-bg: rgba(253, 214, 99, 0.14);
-    --tint-warn-fg: #fdd663;
-    --tint-warn-ring: rgba(253, 214, 99, 0.4);
-    --tint-warn-spin: #fdd663;
-    --ring: rgba(248, 249, 252, 0.16);
+    --accent-wash: rgba(247, 249, 239, 0.06);
+    --blob-mint: #16482b;
+    --blob-honey: #594414;
+    --blob-cream: #1c2c23;
+    --blob-seafoam: #15382c;
+    --blob-lime: #284718;
+    --blob-edge: #1a436e;
+    --tint-info-bg: rgba(108, 184, 255, 0.16);
+    --tint-info-fg: #b8dcff;
+    --tint-info-ring: rgba(108, 184, 255, 0.38);
+    --tint-info-spin: #6cb8ff;
+    --tint-warn-bg: rgba(252, 220, 128, 0.15);
+    --tint-warn-fg: #fcdc80;
+    --tint-warn-ring: rgba(252, 220, 128, 0.4);
+    --tint-warn-spin: #fcdc80;
+    --ring: rgba(108, 184, 255, 0.3);
     --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
     --shadow-md: 0 16px 40px -12px rgba(0, 0, 0, 0.5), 0 2px 10px rgba(0, 0, 0, 0.3);
     --shadow-lg: 0 28px 60px -12px rgba(0, 0, 0, 0.65), 0 8px 22px -4px rgba(0, 0, 0, 0.42),
@@ -104,30 +123,39 @@
 /* MIRROR: keep in sync with the `@media (prefers-color-scheme: dark)` block
    above (see scripts/check-dark-tokens.sh). */
 :root[data-theme="dark"] {
-  --bg-canvas: #121317;
-  --bg-primary: #18191d;
-  --bg-secondary: rgba(18, 19, 23, 0.88);
-  --surface-card: #18191d;
-  --text-primary: #f8f9fc;
-  --text-secondary: #b2bbc5;
-  --text-muted: #8a94a0;
-  --brand-text: #f8f9fc;
-  --border-default: rgba(230, 234, 240, 0.09);
-  --border-strong: rgba(230, 234, 240, 0.16);
-  --accent-primary: #8ab4f8;
-  --accent-success: #81c995;
-  --accent-warning: #fdd663;
+  --bg-canvas: #0b1310;
+  --bg-primary: #13201a;
+  --bg-secondary: rgba(11, 19, 16, 0.88);
+  --bg-chat-start: #0f2119;
+  --bg-chat-mid: #0c1a14;
+  --bg-chat-end: #0b1310;
+  --surface-card: #121e19;
+  --text-primary: #f7f9ef;
+  --text-secondary: #bfd1c7;
+  --text-muted: #849c8f;
+  --brand-text: #f7f9ef;
+  --border-default: rgba(247, 249, 239, 0.09);
+  --border-strong: rgba(247, 249, 239, 0.18);
+  --accent-primary: #6cb8ff;
+  --accent-success: #7cd890;
+  --accent-warning: #fcdc80;
   --accent-error: #f28b82;
-  --accent-wash: rgba(230, 234, 240, 0.06);
-  --tint-info-bg: rgba(138, 180, 248, 0.16);
-  --tint-info-fg: #aecbfa;
-  --tint-info-ring: rgba(138, 180, 248, 0.4);
-  --tint-info-spin: #8ab4f8;
-  --tint-warn-bg: rgba(253, 214, 99, 0.14);
-  --tint-warn-fg: #fdd663;
-  --tint-warn-ring: rgba(253, 214, 99, 0.4);
-  --tint-warn-spin: #fdd663;
-  --ring: rgba(248, 249, 252, 0.16);
+  --accent-wash: rgba(247, 249, 239, 0.06);
+  --blob-mint: #16482b;
+  --blob-honey: #594414;
+  --blob-cream: #1c2c23;
+  --blob-seafoam: #15382c;
+  --blob-lime: #284718;
+  --blob-edge: #1a436e;
+  --tint-info-bg: rgba(108, 184, 255, 0.16);
+  --tint-info-fg: #b8dcff;
+  --tint-info-ring: rgba(108, 184, 255, 0.38);
+  --tint-info-spin: #6cb8ff;
+  --tint-warn-bg: rgba(252, 220, 128, 0.15);
+  --tint-warn-fg: #fcdc80;
+  --tint-warn-ring: rgba(252, 220, 128, 0.4);
+  --tint-warn-spin: #fcdc80;
+  --ring: rgba(108, 184, 255, 0.3);
   --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
   --shadow-md: 0 16px 40px -12px rgba(0, 0, 0, 0.5), 0 2px 10px rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 28px 60px -12px rgba(0, 0, 0, 0.65), 0 8px 22px -4px rgba(0, 0, 0, 0.42),
@@ -275,34 +303,37 @@ summary:focus-visible,
   height: 28px;
   display: grid;
   place-items: center;
-  color: var(--primary-btn-fg);
-  background: var(--primary-btn-bg);
+  background: transparent;
   border-radius: 9px;
-  font-size: 13px;
-  font-weight: 500;
-  box-shadow: none;
   flex-shrink: 0;
 }
 
-.brand-mark svg,
+.brand-mark svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
 .brand-mark .google-symbols {
   width: 16px;
   height: 16px;
   font-size: 16px;
   color: var(--primary-btn-fg);
-  fill: var(--primary-btn-fg);
-  stroke: none;
 }
 
 .brand-mark-lg {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   border-radius: 14px;
-  font-size: 20px;
-  box-shadow: none;
+  background: color-mix(in srgb, var(--bg-primary) 75%, transparent);
+  border: 1px solid var(--border-default);
 }
 
-.brand-mark-lg svg,
+.brand-mark-lg svg {
+  width: 34px;
+  height: 34px;
+}
+
 .brand-mark-lg .google-symbols {
   width: 24px;
   height: 24px;
@@ -343,6 +374,8 @@ summary:focus-visible,
 
 .status-ready {
   color: var(--accent-success);
+  background: color-mix(in srgb, var(--accent-success) 12%, var(--bg-primary));
+  border-color: color-mix(in srgb, var(--accent-success) 24%, transparent);
 }
 
 .status-running {
@@ -936,7 +969,7 @@ summary:focus-visible,
   line-height: 1;
 }
 
-/* Google Sign-In Gate — Hero Card on Argon Dotted Grid Stage */
+/* Google Sign-In Gate — Frosted Hero Card over Organic Logo Blobs */
 .auth-gate {
   position: relative;
   flex: 1;
@@ -946,22 +979,38 @@ summary:focus-visible,
   padding: 24px;
   overflow: hidden;
   isolation: isolate;
-  background-color: var(--bg-canvas);
+  background-color: var(--blob-mint);
+}
+
+.auth-organic-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.auth-organic-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .auth-card {
   position: relative;
-  z-index: 1;
-  max-width: 460px;
+  z-index: 2;
+  max-width: 468px;
   width: 100%;
   padding: 36px;
-  border-radius: 28px;
-  background: var(--surface-card);
-  border: 1px solid var(--border-default);
+  border-radius: 30px;
+  background: color-mix(in srgb, var(--surface-card) 86%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 20px;
   overflow: hidden;
 }
 
@@ -971,16 +1020,33 @@ summary:focus-visible,
   gap: 14px;
 }
 
+.auth-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 .auth-brand-row h1 {
   margin: 0;
   color: var(--brand-text);
   font-size: 26px;
-  font-weight: 450;
-  letter-spacing: -0.015em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
 .auth-brand-row h1 b {
+  font-weight: 600;
+}
+
+.auth-tagline {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11px;
   font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-success);
 }
 
 .auth-copy {
@@ -1057,7 +1123,9 @@ summary:focus-visible,
 .chat-pane {
   position: relative;
   z-index: 20;
-  background: transparent;
+  background:
+    radial-gradient(480px 320px at 8% 0%, color-mix(in srgb, var(--blob-mint) 8%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--bg-chat-start) 0%, var(--bg-chat-mid) 48%, var(--bg-chat-end) 100%);
 }
 
 .canvas-pane {
@@ -1473,9 +1541,9 @@ summary:focus-visible,
 }
 
 .avatar-agent {
-  background: var(--primary-btn-bg);
-  color: var(--primary-btn-fg);
-  border: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
   box-shadow: none;
 }
 
@@ -1485,7 +1553,12 @@ summary:focus-visible,
   object-fit: cover;
 }
 
-.avatar svg,
+.avatar svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
 .avatar .google-symbols {
   width: 16px;
   height: 16px;
@@ -1867,7 +1940,7 @@ button.message-usage {
 .composer-wrap {
   flex: none;
   padding: 10px 18px 14px;
-  background: linear-gradient(transparent, var(--bg-canvas) 22%);
+  background: linear-gradient(transparent, var(--bg-chat-end) 26%);
 }
 
 .composer {
@@ -1883,8 +1956,8 @@ button.message-usage {
 }
 
 .composer:focus-within {
-  border-color: var(--text-primary);
-  box-shadow: 0 0 0 1px var(--text-primary), var(--shadow-md);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 1px var(--accent-primary), var(--shadow-md);
 }
 
 .composer textarea {
@@ -2241,6 +2314,10 @@ button.message-usage {
   border-radius: inherit;
   background-color: transparent;
   transition: background-color 0.3s ease;
+}
+
+.button.button--protected:hover {
+  border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--protected-btn-outline));
 }
 
 .button.button--protected:hover::before {

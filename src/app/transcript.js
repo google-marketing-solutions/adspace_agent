@@ -402,7 +402,7 @@ export const createAvatarElement = (isUser, authorLabel) => {
       avatar.textContent = initialsOf(authorLabel);
     }
   } else {
-    avatar.innerHTML = `<span class="google-symbols filled" aria-hidden="true">robot</span>`;
+    avatar.innerHTML = `<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 17L32 24.5L18 32L4 24.5L18 17Z" fill="#00BC2C"/><path d="M18 10L32 17.5L18 25L4 17.5L18 10Z" fill="#0070D4" fill-opacity="0.88"/><path d="M18 3L32 10.5L18 18L4 10.5L18 3Z" fill="#BCD8EC" fill-opacity="0.86"/></svg>`;
   }
   return avatar;
 };

@@ -26,14 +26,14 @@ export const DRAW_TOOL_NAMES = new Set([
 ]);
 
 export const CHART_PALETTE = [
-  "#4b90ff",
-  "#6b7cff",
-  "#9b72cb",
-  "#d96570",
-  "#38bdf8",
-  "#34d399",
-  "#fbbf24",
-  "#f472b6",
+  "#0070d4",
+  "#00845c",
+  "#00bc2c",
+  "#f4b731",
+  "#3ba4f5",
+  "#d94841",
+  "#7cd890",
+  "#c97a00",
 ];
 
 const INSIGHT_TOKEN_COLORS = {

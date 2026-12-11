@@ -190,6 +190,20 @@ const STUDIO_HTML: &str = include_str!("studio.html");
 const STUDIO_CSS: &str = include_str!("studio.css");
 /// Stylesheet of the `adk-ui` renderer (`/app/adk-ui.css`).
 const ADK_UI_CSS: &str = include_str!("adk-ui.css");
+/// Marketing showcase landing page HTML (`/` and `/index.html`).
+const MARKETING_INDEX_HTML: &str = include_str!("../assets/index.html");
+/// Interactive 12-slide HTML pitch deck (`/pitch-deck.html`).
+const MARKETING_PITCH_DECK_HTML: &str = include_str!("../assets/pitch-deck.html");
+/// Shared showcase design system stylesheet (`/showcase.css`).
+const MARKETING_SHOWCASE_CSS: &str = include_str!("../assets/showcase.css");
+/// Marketing page stylesheet (`/marketing.css`).
+const MARKETING_CSS: &str = include_str!("../assets/marketing.css");
+/// Marketing page interactivity script (`/marketing.js`).
+const MARKETING_JS: &str = include_str!("../assets/marketing.js");
+/// Pitch deck stylesheet (`/deck.css`).
+const MARKETING_DECK_CSS: &str = include_str!("../assets/deck.css");
+/// Pitch deck controller script (`/deck.js`).
+const MARKETING_DECK_JS: &str = include_str!("../assets/deck.js");
 
 /// Expands a list of module paths into the `match` arms of [`app_module`] so
 /// the served file list lives in exactly one place.
@@ -237,15 +251,11 @@ app_modules! {
     "usage/telemetry.js",
 }
 
-/// Inline robot SVG favicon served at `/favicon.svg` and `/favicon.ico`.
-const STUDIO_FAVICON_SVG: &str = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -960 960 960\">\
-<defs><linearGradient id=\"g\" x1=\"120\" y1=\"-840\" x2=\"840\" y2=\"-120\" gradientUnits=\"userSpaceOnUse\">\
-<stop offset=\"0%\" stop-color=\"#1a73e8\"/>\
-<stop offset=\"40%\" stop-color=\"#5b6cf9\"/>\
-<stop offset=\"75%\" stop-color=\"#9b72cb\"/>\
-<stop offset=\"100%\" stop-color=\"#d96570\"/>\
-</linearGradient></defs>\
-<path fill=\"url(#g)\" d=\"M409.5-510.59q20.5-20.59 20.5-49.5t-20.59-49.41q-20.59-20.5-49.5-20.5t-49.41 20.59q-20.5 20.59-20.5 49.5t20.59 49.41q20.59 20.5 49.5 20.5t49.41-20.59Zm240 0q20.5-20.59 20.5-49.5t-20.59-49.41q-20.59-20.5-49.5-20.5t-49.41 20.59q-20.5 20.59-20.5 49.5t20.59 49.41q20.59 20.5 49.5 20.5t49.41-20.59ZM350-120v-170h100v170H350Zm160 0v-170h100v170H510Zm-330 0q-24.75 0-42.37-17.63Q120-155.25 120-180v-420q0-100 70-170t170-70h240q100 0 170 70t70 170v420q0 24.75-17.62 42.37Q804.75-120 780-120H670v-170q0-24.75-17.62-42.38Q634.75-350 610-350H350q-24.75 0-42.37 17.62Q290-314.75 290-290v170H180Z\"/>\
+/// Inline AdSpace layered-diamond SVG favicon served at `/favicon.svg` and `/favicon.ico`.
+const STUDIO_FAVICON_SVG: &str = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\">\
+<path d=\"M18 17L32 24.5L18 32L4 24.5L18 17Z\" fill=\"#00BC2C\"/>\
+<path d=\"M18 10L32 17.5L18 25L4 17.5L18 10Z\" fill=\"#0070D4\" fill-opacity=\"0.88\"/>\
+<path d=\"M18 3L32 10.5L18 18L4 10.5L18 3Z\" fill=\"#BCD8EC\" fill-opacity=\"0.86\"/>\
 </svg>";
 
 /// Body of `POST /oauth2/ack`.
@@ -288,22 +298,23 @@ fn html_page(title: &str, body: &str, status: &str) -> Html<String> {
     let safe_title = escape_html(title);
     Html(format!(
         "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>{safe_title}</title>\
-         <style>body{{font-family:\"Google Sans Flex\",\"Google Sans\",-apple-system,BlinkMacSystemFont,sans-serif;background:#f8f9fc;color:#121317;margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}}\
-         .card{{background:#ffffff;border:1px solid rgba(33,34,38,0.08);border-radius:28px;padding:32px 36px;max-width:440px;width:100%;box-shadow:0 16px 40px -12px rgba(18,19,23,0.08),0 2px 8px -2px rgba(18,19,23,0.04)}}\
-         h1{{font-size:22px;font-weight:450;letter-spacing:-0.012em;margin:0 0 10px}}p{{font-size:15px;line-height:1.55;color:#45474d;margin:0}}\
-         code{{background:#f8f9fc;border:1px solid rgba(33,34,38,0.08);padding:2px 6px;border-radius:6px;font-size:13px}}</style></head>\
+         <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\">\
+         <style>body{{font-family:\"Google Sans Flex\",\"Google Sans\",-apple-system,BlinkMacSystemFont,sans-serif;background:radial-gradient(640px 420px at 14% 12%,rgba(124,216,144,0.22),transparent 72%),radial-gradient(560px 380px at 88% 18%,rgba(188,216,236,0.28),transparent 70%),#ffffff;color:#0a0f0c;margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}}\
+         .card{{background:rgba(255,255,255,0.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(10,15,12,0.1);border-radius:28px;padding:32px 36px;max-width:440px;width:100%;box-shadow:0 16px 40px -12px rgba(10,24,16,0.12),0 2px 8px -2px rgba(10,24,16,0.05)}}\
+         h1{{font-size:22px;font-weight:550;letter-spacing:-0.018em;margin:0 0 10px}}p{{font-size:15px;line-height:1.55;color:#2b3a32;margin:0}}\
+         code{{background:#f2f9f4;border:1px solid rgba(10,15,12,0.09);padding:2px 6px;border-radius:6px;font-size:13px}}</style></head>\
          <body><div class=\"card\"><h1>{safe_title}</h1>{body}</div><script>{}</script></body></html>",
         callback_script(status)
     ))
 }
 
-fn static_asset_response(
+fn static_bytes_response(
     req_headers: &HeaderMap,
     content_type: &'static str,
-    body: &'static str,
+    body: &'static [u8],
 ) -> Response {
     use sha2::Digest as _;
-    let digest = sha2::Sha256::digest(body.as_bytes());
+    let digest = sha2::Sha256::digest(body);
     // Weak validator: the compression layer may vary the exact bytes on the
     // wire, but the embedded asset content is what the tag identifies.
     let mut opaque = String::with_capacity(18);
@@ -348,6 +359,14 @@ fn static_asset_response(
         body,
     )
         .into_response()
+}
+
+fn static_asset_response(
+    req_headers: &HeaderMap,
+    content_type: &'static str,
+    body: &'static str,
+) -> Response {
+    static_bytes_response(req_headers, content_type, body.as_bytes())
 }
 
 /// Streams real-time `auth_required` / `auth_completed` events to `/ui/` so a
@@ -410,13 +429,70 @@ async fn oauth_ack(
     Json(serde_json::json!({ "fallback_opened": fallback_opened })).into_response()
 }
 
-/// Middleware that redirects `GET /` to `/app/` (AdSpace Studio) so the
-/// `adk-surface` web home stays mounted solely under `/ui/` with its own CSP.
-pub async fn redirect_root_to_studio(req: Request, next: Next) -> Response {
-    if req.method() == Method::GET && req.uri().path() == "/" {
-        return Redirect::to("/app/").into_response();
+/// Middleware that serves the embedded AdSpace marketing showcase page at
+/// `GET /` and `HEAD /` (which links to `/app/` and `/pitch-deck.html`) so the
+/// `adk-surface` web home stays mounted solely under `/ui/`.
+pub async fn serve_marketing_root(req: Request, next: Next) -> Response {
+    if matches!(*req.method(), Method::GET | Method::HEAD) && req.uri().path() == "/" {
+        let is_head = *req.method() == Method::HEAD;
+        let mut resp = static_asset_response(
+            req.headers(),
+            "text/html; charset=utf-8",
+            MARKETING_INDEX_HTML,
+        );
+        if is_head {
+            *resp.body_mut() = Body::empty();
+        }
+        return resp;
     }
     next.run(req).await
+}
+
+/// Serves the marketing showcase HTML (`/index.html`).
+async fn marketing_index(headers: HeaderMap) -> Response {
+    static_asset_response(&headers, "text/html; charset=utf-8", MARKETING_INDEX_HTML)
+}
+
+/// Serves the interactive pitch deck HTML (`/pitch-deck.html`).
+async fn marketing_pitch_deck(headers: HeaderMap) -> Response {
+    static_asset_response(
+        &headers,
+        "text/html; charset=utf-8",
+        MARKETING_PITCH_DECK_HTML,
+    )
+}
+
+/// Serves the shared showcase stylesheet (`/showcase.css`).
+async fn marketing_showcase_css(headers: HeaderMap) -> Response {
+    static_asset_response(&headers, "text/css; charset=utf-8", MARKETING_SHOWCASE_CSS)
+}
+
+/// Serves the marketing page stylesheet (`/marketing.css`).
+async fn marketing_css(headers: HeaderMap) -> Response {
+    static_asset_response(&headers, "text/css; charset=utf-8", MARKETING_CSS)
+}
+
+/// Serves the marketing page script (`/marketing.js`).
+async fn marketing_js(headers: HeaderMap) -> Response {
+    static_asset_response(
+        &headers,
+        "application/javascript; charset=utf-8",
+        MARKETING_JS,
+    )
+}
+
+/// Serves the pitch deck stylesheet (`/deck.css`).
+async fn marketing_deck_css(headers: HeaderMap) -> Response {
+    static_asset_response(&headers, "text/css; charset=utf-8", MARKETING_DECK_CSS)
+}
+
+/// Serves the pitch deck script (`/deck.js`).
+async fn marketing_deck_js(headers: HeaderMap) -> Response {
+    static_asset_response(
+        &headers,
+        "application/javascript; charset=utf-8",
+        MARKETING_DECK_JS,
+    )
 }
 
 /// Serves the custom AdSpace Agent studio HTML (`/app` and `/app/`).
@@ -459,7 +535,7 @@ async fn healthcheck() -> &'static str {
     "ok"
 }
 
-/// Serves the robot SVG favicon (`/favicon.svg` and `/favicon.ico`).
+/// Serves the AdSpace SVG favicon (`/favicon.svg` and `/favicon.ico`).
 async fn studio_favicon() -> Response {
     (
         [
@@ -1328,6 +1404,23 @@ pub fn oauth_router(routes: OAuthRoutes) -> Router {
         .route("/auth/me", get(auth_me))
         .route("/auth/logout", post(auth_logout))
         .route("/auth/models", get(get_models).post(update_models))
+        .route("/index.html", get(marketing_index))
+        .route("/pitch-deck.html", get(marketing_pitch_deck))
+        .route(
+            "/pitch-deck",
+            get(|| async { Redirect::to("/pitch-deck.html") }),
+        )
+        .route(
+            "/pitch-deck/",
+            get(|| async { Redirect::to("/pitch-deck.html") }),
+        )
+        .route("/deck", get(|| async { Redirect::to("/pitch-deck.html") }))
+        .route("/deck/", get(|| async { Redirect::to("/pitch-deck.html") }))
+        .route("/showcase.css", get(marketing_showcase_css))
+        .route("/marketing.css", get(marketing_css))
+        .route("/marketing.js", get(marketing_js))
+        .route("/deck.css", get(marketing_deck_css))
+        .route("/deck.js", get(marketing_deck_js))
         .route("/app", get(|| async { Redirect::to("/app/") }))
         .route("/app/", get(studio_index))
         .route("/app/app.css", get(studio_css))
@@ -1466,7 +1559,7 @@ fn server_config(runtime: &AgentRuntime) -> ServerConfig {
 }
 
 /// Mounts `adk_surface::web::home()` strictly under `/ui`, `/ui/`, and
-/// `/ui/{*path}` so it never steals `GET /` (which redirects to `/app/`).
+/// `/ui/{*path}` so it never steals `GET /` (which serves the marketing showcase).
 fn ui_home_routes() -> Router {
     let home = adk_surface::web::home();
     Router::new()
@@ -1482,6 +1575,7 @@ fn ui_home_routes() -> Router {
 fn compressible() -> impl tower_http::compression::predicate::Predicate {
     use tower_http::compression::predicate::{DefaultPredicate, NotForContentType, Predicate as _};
     DefaultPredicate::new()
+        .and(NotForContentType::new("image/"))
         .and(NotForContentType::new("video/"))
         .and(NotForContentType::new("audio/"))
         .and(NotForContentType::new("application/pdf"))
@@ -3258,7 +3352,7 @@ pub fn build_app_with_services(
         app = app.merge(ae_router);
     }
     let app = app
-        .layer(middleware::from_fn(redirect_root_to_studio))
+        .layer(middleware::from_fn(serve_marketing_root))
         .layer(middleware::from_fn_with_state(
             (credentials, admins),
             guard_adk_routes,
@@ -3443,7 +3537,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn middleware_redirects_root_and_preserves_ui_html() {
+    async fn middleware_serves_marketing_root_and_preserves_ui_html() {
         use axum::routing::get;
         use tower::ServiceExt as _;
 
@@ -3461,15 +3555,51 @@ mod tests {
                     )
                 }),
             )
-            .layer(middleware::from_fn(redirect_root_to_studio));
+            .layer(middleware::from_fn(serve_marketing_root));
 
         let root = app
             .clone()
             .oneshot(Request::builder().uri("/").body(Body::empty()).unwrap())
             .await
             .unwrap();
-        assert_eq!(root.status(), StatusCode::SEE_OTHER);
-        assert_eq!(root.headers()[header::LOCATION], "/app/");
+        assert_eq!(root.status(), StatusCode::OK);
+        assert_eq!(
+            root.headers()[header::CONTENT_TYPE],
+            "text/html; charset=utf-8"
+        );
+        let root_body = String::from_utf8(
+            to_bytes(root.into_body(), usize::MAX)
+                .await
+                .unwrap()
+                .to_vec(),
+        )
+        .unwrap();
+        assert!(root_body.contains("AdSpace Agent"));
+        assert!(root_body.contains("href=\"/app/\""));
+        assert!(!root_body.contains("Tony") && !root_body.contains("Coconate"));
+
+        let head_root = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .method(axum::http::Method::HEAD)
+                    .uri("/")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(head_root.status(), StatusCode::OK);
+        assert_eq!(
+            head_root.headers()[header::CONTENT_TYPE],
+            "text/html; charset=utf-8"
+        );
+        assert!(
+            to_bytes(head_root.into_body(), usize::MAX)
+                .await
+                .unwrap()
+                .is_empty()
+        );
 
         let ui = app
             .clone()
@@ -3573,6 +3703,57 @@ mod tests {
                 .await
                 .unwrap();
             assert_eq!(fav.status(), StatusCode::OK);
+            assert_eq!(
+                fav.headers()[header::CONTENT_TYPE],
+                "image/svg+xml; charset=utf-8"
+            );
+            let body = to_bytes(fav.into_body(), usize::MAX).await.unwrap();
+            assert_eq!(body.as_ref(), STUDIO_FAVICON_SVG.as_bytes());
+        }
+
+        // 1b-2. Marketing showcase assets are publicly served at root paths.
+        for (path, expected_ct) in [
+            ("/index.html", "text/html; charset=utf-8"),
+            ("/pitch-deck.html", "text/html; charset=utf-8"),
+            ("/showcase.css", "text/css; charset=utf-8"),
+            ("/marketing.css", "text/css; charset=utf-8"),
+            ("/marketing.js", "application/javascript; charset=utf-8"),
+            ("/deck.css", "text/css; charset=utf-8"),
+            ("/deck.js", "application/javascript; charset=utf-8"),
+        ] {
+            let asset = app
+                .clone()
+                .oneshot(Request::builder().uri(path).body(Body::empty()).unwrap())
+                .await
+                .unwrap();
+            assert_eq!(asset.status(), StatusCode::OK, "{path}");
+            assert_eq!(asset.headers()[header::CONTENT_TYPE], expected_ct, "{path}");
+            if path == "/pitch-deck.html" {
+                let deck_body = String::from_utf8(
+                    to_bytes(asset.into_body(), usize::MAX)
+                        .await
+                        .unwrap()
+                        .to_vec(),
+                )
+                .unwrap();
+                assert!(!deck_body.contains("Tony") && !deck_body.contains("Coconate"));
+            }
+        }
+
+        // Clean pitch-deck aliases redirect to `/pitch-deck.html` so relative
+        // stylesheet/script/logo paths resolve cleanly.
+        for alias in ["/pitch-deck", "/pitch-deck/", "/deck", "/deck/"] {
+            let redir = app
+                .clone()
+                .oneshot(Request::builder().uri(alias).body(Body::empty()).unwrap())
+                .await
+                .unwrap();
+            assert_eq!(redir.status(), StatusCode::SEE_OTHER, "{alias}");
+            assert_eq!(
+                redir.headers()[header::LOCATION],
+                "/pitch-deck.html",
+                "{alias}"
+            );
         }
 
         // 1c. The liveness check answers without a cookie.
